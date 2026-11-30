@@ -57,7 +57,7 @@
 }
 
 /* =========================================================
-   Scene 3A — The Corridor (Continuous walking & watching eyes)
+   Scene 3A — The Corridor (Continuous walking & single shadow eye)
    ========================================================= */
 .scene3-corridor-view {
   opacity: 0;
@@ -119,6 +119,39 @@
   );
   mix-blend-mode: multiply;
   animation: scene3-shadow-crawl 11s ease-in-out infinite alternate;
+}
+
+/* Single pair of cat-like eyes watching briefly from the left inner wall shadow */
+.corridor-shadow-eye {
+  position: absolute;
+  left: 37.5%;
+  top: 41.5%;
+  z-index: 5;
+  width: clamp(24px, 2.1vw, 34px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(184, 140, 68, 0.38));
+  transition: opacity 0.75s cubic-bezier(0.35, 0, 0.25, 1);
+  will-change: opacity;
+}
+
+.corridor-shadow-eye--visible {
+  opacity: 0.78;
+}
+
+.corridor-shadow-eye__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.corridor-shadow-eye__iris-group {
+  transition: transform 0.16s ease-out;
+  transform: translate(
+    calc(var(--eye-x, 0) * 1.6px),
+    calc(var(--eye-y, 0) * 1px)
+  );
 }
 
 @keyframes scene3-shadow-crawl {
@@ -427,9 +460,14 @@
   }
 
   .scene3-corridor__zoom,
-  .scene3-corridor__walk {
+  .scene3-corridor__walk,
+  .corridor-shadow-eye__iris-group {
     animation: none;
     transform: none;
+  }
+
+  .corridor-shadow-eye {
+    display: none;
   }
 
   .scene3-corridor__caption {

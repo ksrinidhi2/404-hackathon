@@ -6,12 +6,12 @@ import {
 } from '../utils/guestbookStorage';
 import { TopControlsLayer } from '../components/TopControlsLayer';
 import { RoomAtmosphereLayer } from '../components/RoomAtmosphereLayer';
-import { AprilCalendarOverlay } from '../components/AprilCalendarOverlay';
+
 import { ClockWallOverlay } from '../components/ClockWallOverlay';
 import { PortraitEyesOverlay } from '../components/PortraitEyesOverlay';
 import { WindowSilhouetteOverlay } from '../components/WindowSilhouetteOverlay';
 import { RoomHotspotsOverlay } from '../components/RoomHotspot';
-import { WatchingEyes } from '../components/WatchingEyes';
+
 import { InteractionPanel } from '../components/InteractionPanel';
 import { GuestbookPanel } from '../components/panels/GuestbookPanel';
 import { MirrorPanel } from '../components/panels/MirrorPanel';
@@ -29,7 +29,8 @@ const WELCOME_HIDE_MS = 4000;
 const BELL_MESSAGE_MS = 2800;
 const LOCKED_DOOR_MESSAGE_MS = 3200;
 const RETURN_STAY_MS = 3400;
-const GO_HOME_DELAY_MS = 2850;
+const GO_HOME_DELAY_MS = 7400;
+const GO_HOME_REDUCED_MS = 1800;
 const IDLE_WHISPER_DELAY_MS = 19000;
 const DOOR_KNOCK_INTERVAL_MS = 28000;
 const THUNDER_INTERVAL_MS = 31000;
@@ -127,6 +128,10 @@ export function Scene4Bedroom({
   onUpdateProgress,
 }) {
   const [showWelcome, setShowWelcome] = useState(true);
+  const [isEntryFlickering, setIsEntryFlickering] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  });
   const [isLampDimmed, setIsLampDimmed] = useState(false);
   const [isBlackoutActive, setIsBlackoutActive] = useState(false);
   const [bellMessageVisible, setBellMessageVisible] = useState(false);
@@ -139,6 +144,7 @@ export function Scene4Bedroom({
   const [showHint, setShowHint] = useState(false);
   const [showAllObjects, setShowAllObjects] = useState(false);
   const [reduceEffects, setReduceEffects] = useState(false);
+  const [isPortraitGlowing, setIsPortraitGlowing] = useState(false);
   const [showSwipeHint, setShowSwipeHint] = useState(true);
 
   const [isCheckingOut, setIsCheckingOut] = useState(false);
@@ -147,6 +153,10 @@ export function Scene4Bedroom({
   const stageRef = useRef(null);
   const rafRef = useRef(null);
   const welcomeTimerRef = useRef(null);
+  const entryFlickerTimerRef = useRef(null);
+  const portraitGlowTimerRef = useRef(null);
+  const portraitGlowEndTimerRef = useRef(null);
+  const hasPortraitGlowTriggeredRef = useRef(false);
   const bellTimerRef = useRef(null);
   const bellStrikeTimerRef = useRef(null);
   const lockedDoorTimerRef = useRef(null);
@@ -176,9 +186,24 @@ export function Scene4Bedroom({
       setShowWelcome(false);
     }, WELCOME_HIDE_MS);
 
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    entryFlickerTimerRef.current = window.setTimeout(
+      () => {
+        setIsEntryFlickering(false);
+        setIsLampDimmed(true);
+      },
+      prefersReducedMotion ? 450 : 1850
+    );
+
     return () => {
       [
         welcomeTimerRef,
+        entryFlickerTimerRef,
+        portraitGlowTimerRef,
+        portraitGlowEndTimerRef,
         bellTimerRef,
         bellStrikeTimerRef,
         lockedDoorTimerRef,
@@ -398,7 +423,23 @@ export function Scene4Bedroom({
 
       if (hotspot.interactionType === 'toggle-lamp') {
         onPlayMechanicalClick?.();
+        const switchingOn = isLampDimmed;
         setIsLampDimmed((prev) => !prev);
+
+        if (switchingOn && !hasPortraitGlowTriggeredRef.current && !reduceEffects) {
+          const prefersReducedMotion = window.matchMedia?.(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+          if (!prefersReducedMotion) {
+            hasPortraitGlowTriggeredRef.current = true;
+            portraitGlowTimerRef.current = window.setTimeout(() => {
+              setIsPortraitGlowing(true);
+            }, 5000);
+            portraitGlowEndTimerRef.current = window.setTimeout(() => {
+              setIsPortraitGlowing(false);
+            }, 5400);
+          }
+        }
         return;
       }
 
@@ -497,6 +538,8 @@ export function Scene4Bedroom({
     [
       isBedZooming,
       isBlackoutActive,
+      isLampDimmed,
+      reduceEffects,
       isCheckingOut,
       isDoorZooming,
       onPlayBell,
@@ -577,12 +620,28 @@ export function Scene4Bedroom({
     if (isCheckingOut) return;
     setIsCheckingOut(true);
     markGuestCheckedOut();
-    onPlayEndingLight();
+    onSilenceAmbience?.();
+    onStopNormalClockTick?.();
 
-    checkoutTimerRef.current = window.setTimeout(() => {
-      onGoHomeComplete();
-    }, GO_HOME_DELAY_MS);
-  }, [isCheckingOut, onGoHomeComplete, onPlayEndingLight]);
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    checkoutTimerRef.current = window.setTimeout(
+      () => {
+        onGoHomeComplete();
+      },
+      prefersReducedMotion ? GO_HOME_REDUCED_MS : GO_HOME_DELAY_MS
+    );
+  }, [isCheckingOut, onGoHomeComplete, onSilenceAmbience, onStopNormalClockTick]);
+
+  const handleSkipCheckout = useCallback(() => {
+    if (checkoutTimerRef.current !== null) {
+      window.clearTimeout(checkoutTimerRef.current);
+      checkoutTimerRef.current = null;
+    }
+    onGoHomeComplete();
+  }, [onGoHomeComplete]);
 
   const handleReturnToRoomEnding = useCallback(() => {
     setActivePanel(null);
@@ -639,19 +698,23 @@ export function Scene4Bedroom({
         <div className="bedroom-viewport" onScroll={handleViewportScroll}>
           <div className="bedroom-canvas">
             <img
-              src="/images/bedroom.jpg"
+              src="/images/room-404-wide.png"
               alt="Victorian Gothic interior of Room 404 with a guestbook, rotary telephone, bell, vanity mirror, wall clock, calendar, bed, portrait, bedside lamp, and exit door"
               className="bedroom-canvas__image"
               draggable="false"
             />
 
-            <AprilCalendarOverlay />
+
             <ClockWallOverlay clockRestored={progress.clockRestored} />
             <WindowSilhouetteOverlay />
-            <PortraitEyesOverlay frozen={progress.clockRestored} />
+            <PortraitEyesOverlay
+              frozen={progress.clockRestored}
+              isGlowing={isPortraitGlowing && !reduceEffects}
+            />
 
             <RoomAtmosphereLayer
               isLampDimmed={isLampDimmed}
+              isEntryFlickering={isEntryFlickering && !reduceEffects}
               isBlackoutActive={isBlackoutActive}
               isRoomRestored={progress.clockRestored}
               doorKnockPulse={doorKnockPulse}
@@ -731,16 +794,6 @@ export function Scene4Bedroom({
                   {showAllObjects
                     ? 'Hide Interactive Objects'
                     : 'Show Interactive Objects'}
-                </button>
-                <button
-                  type="button"
-                  className={`bedroom-hint-btn${
-                    reduceEffects ? ' bedroom-hint-btn--active' : ''
-                  }`}
-                  onClick={() => setReduceEffects((prev) => !prev)}
-                  aria-pressed={reduceEffects}
-                >
-                  {reduceEffects ? 'Atmosphere: Calm' : 'Calm Lights'}
                 </button>
               </div>
               {showHint && (
@@ -876,12 +929,11 @@ export function Scene4Bedroom({
           role="status"
           aria-live="polite"
         >
-          <WatchingEyes />
           <p className="bedroom-stay-overlay__text">We knew you&apos;d stay.</p>
         </div>
       )}
 
-      {/* Ending 2: Go Home warm white light bloom */}
+      {/* Ending 2: Go Home cinematic dark fade + sequential parting lines */}
       {isCheckingOut && (
         <div
           className="bedroom-checkout-overlay"
@@ -889,13 +941,24 @@ export function Scene4Bedroom({
           aria-live="polite"
         >
           <div className="bedroom-checkout-overlay__copy">
-            <p className="bedroom-checkout-overlay__kicker">
-              404 — Page not found.
+            <p className="bedroom-checkout-overlay__line bedroom-checkout-overlay__line--1">
+              Did you really think you found your way back?
             </p>
-            <p className="bedroom-checkout-overlay__text">
-              But you found your way home.
+            <p className="bedroom-checkout-overlay__line bedroom-checkout-overlay__line--2">
+              You may leave the hotel.
+            </p>
+            <p className="bedroom-checkout-overlay__line bedroom-checkout-overlay__line--3">
+              But the hotel never leaves you.
             </p>
           </div>
+
+          <button
+            type="button"
+            className="bedroom-checkout-overlay__skip"
+            onClick={handleSkipCheckout}
+          >
+            Skip »
+          </button>
         </div>
       )}
     </section>

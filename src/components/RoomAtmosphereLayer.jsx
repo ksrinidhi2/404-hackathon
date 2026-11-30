@@ -32,6 +32,7 @@ const WINDOW_RAINDROPS = [
  */
 export function RoomAtmosphereLayer({
   isLampDimmed = false,
+  isEntryFlickering = false,
   isBlackoutActive = false,
   isRoomRestored = false,
   doorKnockPulse = false,
@@ -70,6 +71,7 @@ export function RoomAtmosphereLayer({
       <div className="room-atmosphere__furniture-glint" />
       <div className="room-atmosphere__lamp-glow" />
       <div className="room-atmosphere__surge-dip" />
+      {isEntryFlickering && <div className="room-atmosphere__entry-flicker" />}
 
       <div className="room-atmosphere__warmth" />
       <div className="room-atmosphere__dim-veil" />

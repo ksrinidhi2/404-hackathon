@@ -1,42 +1,123 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CandlelightLayer } from './CandlelightLayer';
 import { EyesOpeningOverlay } from './EyesOpeningOverlay';
 
+const APPROACH_DURATION_MS = 1300;
+const APPROACH_REDUCED_MS = 280;
+
 /**
- * Scene2HallView (Scene 2A — Eyes Opening)
- * Wakes the visitor inside the reception hall with parting black eyelids,
- * gradual focus reveal, "...You're awake.", golden upward double-chevron,
- * and "Approach the Receptionist" action.
+ * Scene2HallView (Scene 2A — Distant Reception Hall & Approach)
+ * Displays the wide-angle reception hall (/images/reception-hall-wide.png)
+ * and smoothly walks forward into the original /images/reception-hall.jpg
+ * framing with subtle head-bob and synchronized footsteps before entering
+ * Scene 2B dialogue.
  */
-export function Scene2HallView({ onApproach, isTransitioning = false }) {
-  const [isEyesOpen, setIsEyesOpen] = useState(false);
+export function Scene2HallView({
+  isSoundEnabled = false,
+  onPlayFootsteps,
+  onStopFootsteps,
+  onApproach,
+  isTransitioning = false,
+}) {
+  const [isApproaching, setIsApproaching] = useState(false);
+  const [hasWokenUp, setHasWokenUp] = useState(false);
+  const approachTimerRef = useRef(null);
+  const wakeTimerRef = useRef(null);
 
+  // Preload reception hall & receptionist close-up images
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsEyesOpen(true);
-    }, 120);
+    [
+      '/images/reception-hall-wide.png',
+      '/images/receptionist-closeup.jpg',
+    ].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
 
-    return () => window.clearTimeout(timer);
-  }, []);
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    wakeTimerRef.current = window.setTimeout(
+      () => {
+        setHasWokenUp(true);
+      },
+      prefersReducedMotion ? 420 : 2750
+    );
+
+    return () => {
+      if (wakeTimerRef.current !== null) {
+        window.clearTimeout(wakeTimerRef.current);
+      }
+      if (approachTimerRef.current !== null) {
+        window.clearTimeout(approachTimerRef.current);
+      }
+      onStopFootsteps?.();
+    };
+  }, [onStopFootsteps]);
+
+  // Keep footsteps synchronized with Sound On/Off during the walk
+  useEffect(() => {
+    if (!isApproaching || !isSoundEnabled) {
+      onStopFootsteps?.();
+      return undefined;
+    }
+
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (!prefersReducedMotion) {
+      onPlayFootsteps?.();
+    }
+
+    return () => {
+      onStopFootsteps?.();
+    };
+  }, [isApproaching, isSoundEnabled, onPlayFootsteps, onStopFootsteps]);
+
+  const handleApproachClick = () => {
+    if (isApproaching || isTransitioning) return;
+
+    setIsApproaching(true);
+
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    const walkMs = prefersReducedMotion
+      ? APPROACH_REDUCED_MS
+      : APPROACH_DURATION_MS;
+
+    if (approachTimerRef.current !== null) {
+      window.clearTimeout(approachTimerRef.current);
+    }
+
+    approachTimerRef.current = window.setTimeout(() => {
+      onStopFootsteps?.();
+      onApproach();
+    }, walkMs);
+  };
 
   return (
     <div
       className={`scene2-subscene scene2-hall${
-        isEyesOpen ? ' scene2-hall--awake' : ''
+        isApproaching ? ' scene2-hall--approaching' : ''
       }`}
     >
-      <div className="scene2-bg-layer" aria-hidden="true">
-        <img
-          src="/images/reception-hall.jpg"
-          alt=""
-          className="scene2-bg-image scene2-hall__image"
-          draggable="false"
-        />
+      <div className="scene2-bg-layer scene2-hall__camera" aria-hidden="true">
+        <div className="scene2-hall__bob">
+          <img
+            src="/images/reception-hall-wide.png"
+            alt=""
+            className="scene2-bg-image scene2-hall__image--wide"
+            draggable="false"
+          />
+        </div>
         <div className="scene2-vignette" />
       </div>
 
       <CandlelightLayer variant="hall" />
-      <EyesOpeningOverlay isOpen={isEyesOpen} />
+      {!hasWokenUp && <EyesOpeningOverlay isOpen />}
 
       <main
         className="scene2-hall__prompt"
@@ -48,8 +129,8 @@ export function Scene2HallView({ onApproach, isTransitioning = false }) {
         <button
           type="button"
           className="scene2-approach-btn"
-          onClick={onApproach}
-          disabled={isTransitioning}
+          onClick={handleApproachClick}
+          disabled={isTransitioning || isApproaching}
           aria-label="Approach the Receptionist"
         >
           <span className="scene2-approach-btn__chevrons" aria-hidden="true">

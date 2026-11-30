@@ -41,13 +41,35 @@ const SFX_PATHS = {
 
 const TYPE_SFX_SRC = '/audio/typewriter-tick.wav';
 const TARGET_AMBIENT_VOLUME = 0.42;
+const SOUND_PREF_KEY = 'hotel404_sound_enabled_v1';
+
+function getInitialSoundPreference() {
+  try {
+    const saved = window.localStorage.getItem(SOUND_PREF_KEY);
+    if (saved === 'false') return false;
+  } catch {
+    // Ignore storage access failures
+  }
+  return true;
+}
+
+function saveSoundPreference(enabled) {
+  try {
+    window.localStorage.setItem(SOUND_PREF_KEY, enabled ? 'true' : 'false');
+  } catch {
+    // Ignore storage access failures
+  }
+}
 
 /**
  * Manages optional ambient audio and sound effects across all scenes.
- * Sound is strictly OFF by default and preserves its toggle state across scenes.
+ * Sound is ON by default for first-time visitors (respecting saved mute
+ * preferences and unlocking cleanly on the first user gesture).
  */
 export function useAmbientAudio(currentScene = SCENES.EXTERIOR) {
-  const [isSoundEnabled, setIsSoundEnabled] = useState(false);
+  const [isSoundEnabled, setIsSoundEnabled] = useState(() =>
+    getInitialSoundPreference()
+  );
   const ambientPoolRef = useRef({});
   const activeAmbientKeyRef = useRef(SCENES.EXTERIOR);
   const sfxPoolRef = useRef({});
@@ -146,6 +168,35 @@ export function useAmbientAudio(currentScene = SCENES.EXTERIOR) {
     [clearFadeTimer]
   );
 
+  // Unlock ambient audio on first valid user interaction when sound is enabled by default
+  useEffect(() => {
+    if (!isSoundEnabled) return undefined;
+
+    const unlockAudio = () => {
+      const targetKey = AMBIENT_TRACKS[currentScene]
+        ? currentScene
+        : activeAmbientKeyRef.current;
+      const { audio } = getAmbientForScene(targetKey);
+      if (audio.paused) {
+        audio.volume = 0;
+        audio
+          .play()
+          .then(() => {
+            fadeVolume(audio, TARGET_AMBIENT_VOLUME, 900);
+          })
+          .catch(() => {});
+      }
+    };
+
+    window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+    window.addEventListener('keydown', unlockAudio, { once: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+  }, [currentScene, fadeVolume, getAmbientForScene, isSoundEnabled]);
+
   // Switch or recover ambient track when scene changes while sound is enabled
   useEffect(() => {
     const targetKey = AMBIENT_TRACKS[currentScene]
@@ -210,12 +261,15 @@ export function useAmbientAudio(currentScene = SCENES.EXTERIOR) {
         ambient.volume = 0;
         await ambient.play();
         setIsSoundEnabled(true);
+        saveSoundPreference(true);
         fadeVolume(ambient, TARGET_AMBIENT_VOLUME, 900);
       } catch {
         setIsSoundEnabled(false);
+        saveSoundPreference(false);
       }
     } else {
       setIsSoundEnabled(false);
+      saveSoundPreference(false);
       stopSfxByNames([
         'rainExterior',
         'footsteps',

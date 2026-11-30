@@ -4,9 +4,10 @@ import './HomeSanctuary.css';
 
 /**
  * HomeSanctuary
- * Peaceful morning-lit homepage at '/' contrasting sharply with the haunted Hotel 404.
- * When arriving after escaping Hotel 404, greets the visitor home cleanly, while keeping
- * an explicit forgotten-link invitation to step into the 404 mystery.
+ * Dark Victorian Gothic homepage at '/' matching Scene 1's charcoal, smoky
+ * blue-grey, antique gold, and deep burgundy visual identity.
+ * When arriving after escaping Hotel 404, greets the visitor home cleanly, while
+ * keeping an explicit forgotten-link invitation centered below the archive cards.
  */
 export function HomeSanctuary({
   wasEscaped = false,
@@ -21,8 +22,8 @@ export function HomeSanctuary({
 
   return (
     <main className="sanctuary" aria-label="The Ashford Archive Homepage">
-      <div className="sanctuary__sunlight" aria-hidden="true" />
-      <div className="sanctuary__grain" aria-hidden="true" />
+      <div className="sanctuary__atmosphere" aria-hidden="true" />
+      <div className="sanctuary__vignette" aria-hidden="true" />
 
       <div className="sanctuary__frame">
         <header className="sanctuary__header">
@@ -90,16 +91,17 @@ export function HomeSanctuary({
               Step onto a missing route between pages and see whether Room 404
               still keeps its guests.
             </p>
-            <div className="sanctuary__cta">
-              <OrnateButton
-                onClick={() => onEnterBrokenRoute('/missing-wing/room-404')}
-                ariaLabel="Visit missing route /missing-wing/room-404"
-              >
-                Visit Missing Page (/404)
-              </OrnateButton>
-            </div>
           </article>
         </nav>
+
+        <div className="sanctuary__cta">
+          <OrnateButton
+            onClick={() => onEnterBrokenRoute('/missing-wing/room-404')}
+            ariaLabel="Visit missing route /missing-wing/room-404"
+          >
+            Visit Missing Page (/404)
+          </OrnateButton>
+        </div>
 
         <footer className="sanctuary__footer">
           <p>

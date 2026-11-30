@@ -9,12 +9,12 @@
 /* Continuous falling rain confined to the tall left arched windows */
 .room-atmosphere__window-rain {
   position: absolute;
-  left: 10%;
-  top: 2%;
-  width: 17%;
-  height: 64%;
+  left: 10.5%;
+  top: 5%;
+  width: 16%;
+  height: 56%;
   overflow: hidden;
-  transform: skewY(8deg);
+  transform: skewY(11deg);
   opacity: 0.72;
 }
 
@@ -101,17 +101,17 @@
   inset: 0;
   background:
     radial-gradient(
-      ellipse 24% 20% at 55% 14%,
+      ellipse 24% 20% at 52% 14%,
       rgba(246, 182, 88, 0.16) 0%,
       transparent 72%
     ),
     radial-gradient(
-      circle at 32% 52%,
+      circle at 30.5% 51%,
       rgba(242, 174, 84, 0.14) 0%,
       transparent 22%
     ),
     radial-gradient(
-      circle at 68% 38%,
+      circle at 65.8% 38%,
       rgba(242, 174, 84, 0.14) 0%,
       transparent 20%
     );
@@ -143,13 +143,13 @@
   inset: 0;
   background:
     radial-gradient(
-      circle at 96% 58%,
+      circle at 94% 57%,
       rgba(248, 190, 96, 0.22) 0%,
       rgba(232, 152, 62, 0.08) 22%,
       transparent 42%
     ),
     radial-gradient(
-      circle at 91% 16%,
+      circle at 88.5% 21%,
       rgba(246, 182, 92, 0.15) 0%,
       transparent 24%
     );
@@ -159,7 +159,7 @@
 }
 
 .room-atmosphere--dimmed .room-atmosphere__lamp-glow {
-  opacity: 0.08;
+  opacity: 0;
   animation: none;
 }
 
@@ -170,6 +170,48 @@
   background: rgba(2, 4, 4, 0.28);
   opacity: 0;
   animation: room-power-dip 23s ease-in-out 7s infinite;
+}
+
+/* Two gentle non-looping light dips upon entering Room 404 */
+.room-atmosphere__entry-flicker {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: rgba(2, 4, 5, 0.85);
+  opacity: 0;
+  animation: room-entry-flicker 1.8s ease-in-out forwards;
+}
+
+@keyframes room-entry-flicker {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.48;
+  }
+  36% {
+    opacity: 0.06;
+  }
+  58% {
+    opacity: 0.42;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.scene-bedroom--reduced .room-atmosphere__entry-flicker {
+  display: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-atmosphere__entry-flicker {
+    display: none;
+    animation: none;
+  }
 }
 
 .room-atmosphere__warmth {
@@ -195,9 +237,9 @@
   inset: 0;
   background: radial-gradient(
     ellipse 84% 80% at 32% 45%,
-    rgba(4, 10, 12, 0.18) 0%,
-    rgba(2, 5, 7, 0.44) 60%,
-    rgba(0, 0, 0, 0.58) 100%
+    rgba(2, 6, 12, 0.24) 0%,
+    rgba(2, 4, 6, 0.54) 58%,
+    rgba(2, 3, 4, 0.72) 100%
   );
   opacity: 0;
   transition: opacity 0.65s ease;
@@ -212,7 +254,7 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    circle 15% at 19.8% 70.2%,
+    circle 15% at 17.8% 69%,
     rgba(246, 206, 128, 0.13) 0%,
     rgba(10, 8, 7, 0.44) 48%,
     rgba(0, 0, 0, 0.94) 100%

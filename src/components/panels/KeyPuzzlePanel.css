@@ -57,8 +57,9 @@
 
 .key-assembly {
   position: relative;
-  width: min(560px, 100%);
-  height: 136px;
+  width: min(520px, 100%);
+  height: auto;
+  aspect-ratio: 400 / 120;
   margin: 0 auto 1rem;
   border: 1px solid rgba(201, 166, 107, 0.45);
   border-radius: 4px;
@@ -82,7 +83,7 @@
 .key-assembly__slots {
   position: relative;
   display: grid;
-  grid-template-columns: 1.18fr 0.92fr 0.92fr 1.07fr;
+  grid-template-columns: 116fr 90fr 90fr 104fr;
   width: 100%;
   height: 100%;
 }
@@ -126,8 +127,9 @@
 }
 
 .key-slot--filled {
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.88))
-    drop-shadow(0 0 10px rgba(240, 206, 134, 0.55));
+  border-right-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.72));
+
   animation: key-slot-snap 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -186,7 +188,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
-  width: min(560px, 100%);
+  width: min(520px, 100%);
   margin-top: 0.65rem;
 }
 

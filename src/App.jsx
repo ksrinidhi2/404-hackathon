@@ -240,6 +240,8 @@ export default function App() {
           onToggleSound={toggleSound}
           onReturnHome={handleReturnHome}
           onPlayTypeTick={playTypewriterTick}
+          onPlayFootsteps={playCorridorFootsteps}
+          onStopFootsteps={stopCorridorAudio}
           onCollectKey={handleCollectKey}
           onCompleteScene2={handleCompleteScene2}
           isExitingToBlack={isTransitioningToBlack}

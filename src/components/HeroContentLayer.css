@@ -8,7 +8,7 @@
   width: 100%;
   height: 100%;
   padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem)
-    clamp(2.4rem, 7vh, 4.75rem);
+    clamp(2.6rem, 7.5vh, 5rem);
   text-align: center;
 }
 
@@ -22,7 +22,7 @@
 
 /* 404 Display Heading */
 .hero-content__code {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.55rem;
   font-family: var(--font-display);
   font-size: clamp(3.1rem, 7.5vw, 5.25rem);
   font-weight: 400;
@@ -41,7 +41,7 @@
 
 /* Subtitle */
 .hero-content__subtitle {
-  margin: 0 0 1.25rem;
+  margin: 0 0 clamp(1.35rem, 2.8vh, 1.85rem);
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(1.05rem, 2.1vw, 1.45rem);
@@ -58,17 +58,52 @@
     cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-subtitle-delay) forwards;
 }
 
-/* Divider + CTA group */
+/* CTA group */
 .hero-content__actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
   width: 100%;
   opacity: 0;
   transform: translateY(8px);
   animation: hero-reveal var(--reveal-cta-duration)
     cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-cta-delay) forwards;
+}
+
+/* Scene 1 scoped simplified ENTER THE HOTEL button */
+.hero-content__enter-btn.ornate-button {
+  min-width: 240px;
+  padding: 0.92rem 2.6rem;
+  border: 1px solid rgba(201, 166, 107, 0.45);
+  border-radius: 3px;
+  background: #28191b;
+  color: var(--color-gold-bright);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58);
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-content__enter-btn .ornate-button__frame,
+.hero-content__enter-btn .ornate-button__flourish {
+  display: none;
+}
+
+.hero-content__enter-btn.ornate-button:hover:not(:disabled),
+.hero-content__enter-btn.ornate-button:focus-visible:not(:disabled) {
+  transform: translateY(-1px);
+  background: #352023;
+  border-color: rgba(201, 166, 107, 0.72);
+  color: var(--color-ivory);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.68);
+}
+
+.hero-content__enter-btn.ornate-button:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 @keyframes hero-reveal {
@@ -84,7 +119,7 @@
 
 @media (max-width: 640px) {
   .hero-content {
-    padding-bottom: clamp(2rem, 8vh, 3.5rem);
+    padding-bottom: clamp(2.2rem, 8vh, 3.6rem);
   }
 
   .hero-content__code {
@@ -93,12 +128,13 @@
   }
 
   .hero-content__subtitle {
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
     max-width: 28ch;
   }
 
-  .hero-content__actions {
-    gap: 1rem;
+  .hero-content__enter-btn.ornate-button {
+    min-width: 210px;
+    padding: 0.85rem 2rem;
   }
 }
 
@@ -108,6 +144,11 @@
   .hero-content__actions {
     transform: none;
     animation-name: hero-fade-only;
+  }
+
+  .hero-content__enter-btn.ornate-button:hover:not(:disabled),
+  .hero-content__enter-btn.ornate-button:focus-visible:not(:disabled) {
+    transform: none;
   }
 }
 

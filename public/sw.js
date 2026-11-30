@@ -1,15 +1,17 @@
-const CACHE_NAME = 'hotel-404-v9';
+const CACHE_NAME = 'hotel-404-v13';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/images/hotel-exterior.jpg',
+  '/images/reception-hall-wide.png',
   '/images/reception-hall.jpg',
   '/images/receptionist-closeup.jpg',
   '/images/room-key-hand.jpg',
   '/images/corridor.jpg',
   '/images/room-404-door.jpg',
   '/images/bedroom.jpg',
+  '/images/room-404-wide.png',
   '/images/bedside-crouch.jpg',
   '/images/door-closeup-closed.jpg',
   '/images/door-open-light.jpg',

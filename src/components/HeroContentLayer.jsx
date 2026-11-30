@@ -1,10 +1,9 @@
-import { AntiqueDivider } from './AntiqueDivider';
 import { OrnateButton } from './OrnateButton';
 import './HeroContentLayer.css';
 
 /**
  * HeroContentLayer
- * Staged vintage-serif typography, antique-gold divider, and ornate CTA button
+ * Staged vintage-serif typography and simplified Scene 1 CTA button
  * layered cleanly above the hotel courtyard foreground.
  */
 export function HeroContentLayer({ onEnterHotel, isEntering = false }) {
@@ -18,11 +17,11 @@ export function HeroContentLayer({ onEnterHotel, isEntering = false }) {
         </p>
 
         <div className="hero-content__actions">
-          <AntiqueDivider className="hero-content__divider" />
           <OrnateButton
             onClick={onEnterHotel}
             disabled={isEntering}
             ariaLabel="Enter the Hotel"
+            className="hero-content__enter-btn"
           >
             ENTER THE HOTEL
           </OrnateButton>

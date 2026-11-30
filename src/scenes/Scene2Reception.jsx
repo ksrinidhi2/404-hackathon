@@ -11,32 +11,47 @@ const SUB_SCENES = Object.freeze({
   ACCEPT_KEY: '2c-key',
 });
 
+const BLINK_SWITCH_MS = 210;
+const BLINK_TOTAL_MS = 460;
+
 /**
  * Scene2Reception
  * Scene 2 — The Mysterious Receptionist:
- * Coordinates Scene 2A (Eyes Opening), Scene 2B (Receptionist Dialogue),
- * and Scene 2C (Accept the Key) with smooth fade transitions.
+ * Coordinates Scene 2A (Distant Hall & Approach Walk), a single natural blink
+ * transition into Scene 2B (Receptionist Dialogue), and Scene 2C (Accept the Key).
  */
 export function Scene2Reception({
   isSoundEnabled,
   onToggleSound,
   onReturnHome,
   onPlayTypeTick,
+  onPlayFootsteps,
+  onStopFootsteps,
   onCollectKey,
   onCompleteScene2,
   isExitingToBlack = false,
 }) {
   const [subScene, setSubScene] = useState(SUB_SCENES.EYES_OPENING);
   const [isCrossfading, setIsCrossfading] = useState(false);
+  const [isApproachBlinking, setIsApproachBlinking] = useState(false);
   const crossfadeTimerRef = useRef(null);
+  const blinkSwitchTimerRef = useRef(null);
+  const blinkEndTimerRef = useRef(null);
 
   useEffect(() => {
     return () => {
       if (crossfadeTimerRef.current !== null) {
         window.clearTimeout(crossfadeTimerRef.current);
       }
+      if (blinkSwitchTimerRef.current !== null) {
+        window.clearTimeout(blinkSwitchTimerRef.current);
+      }
+      if (blinkEndTimerRef.current !== null) {
+        window.clearTimeout(blinkEndTimerRef.current);
+      }
+      onStopFootsteps?.();
     };
-  }, []);
+  }, [onStopFootsteps]);
 
   const transitionToSubScene = useCallback((nextSubScene) => {
     const prefersReducedMotion = window.matchMedia?.(
@@ -55,10 +70,36 @@ export function Scene2Reception({
     }, fadeMs);
   }, []);
 
+  // Single quick human blink at the end of the 2.5s walk to reveal Scene 2B dialogue
   const handleApproach = useCallback(() => {
-    if (isCrossfading || isExitingToBlack) return;
-    transitionToSubScene(SUB_SCENES.DIALOGUE);
-  }, [isCrossfading, isExitingToBlack, transitionToSubScene]);
+    if (isCrossfading || isExitingToBlack || isApproachBlinking) return;
+
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      setSubScene(SUB_SCENES.DIALOGUE);
+      return;
+    }
+
+    setIsApproachBlinking(true);
+
+    if (blinkSwitchTimerRef.current !== null) {
+      window.clearTimeout(blinkSwitchTimerRef.current);
+    }
+    if (blinkEndTimerRef.current !== null) {
+      window.clearTimeout(blinkEndTimerRef.current);
+    }
+
+    blinkSwitchTimerRef.current = window.setTimeout(() => {
+      setSubScene(SUB_SCENES.DIALOGUE);
+    }, BLINK_SWITCH_MS);
+
+    blinkEndTimerRef.current = window.setTimeout(() => {
+      setIsApproachBlinking(false);
+    }, BLINK_TOTAL_MS);
+  }, [isApproachBlinking, isCrossfading, isExitingToBlack]);
 
   const handleCompleteDialogue = useCallback(() => {
     if (isCrossfading || isExitingToBlack) return;
@@ -80,8 +121,11 @@ export function Scene2Reception({
 
       {subScene === SUB_SCENES.EYES_OPENING && (
         <Scene2HallView
+          isSoundEnabled={isSoundEnabled}
+          onPlayFootsteps={onPlayFootsteps}
+          onStopFootsteps={onStopFootsteps}
           onApproach={handleApproach}
-          isTransitioning={isCrossfading}
+          isTransitioning={isCrossfading || isApproachBlinking}
         />
       )}
 
@@ -99,6 +143,13 @@ export function Scene2Reception({
           onFinishScene2={onCompleteScene2}
           isTransitioning={isCrossfading || isExitingToBlack}
         />
+      )}
+
+      {isApproachBlinking && (
+        <div className="scene2-blink" aria-hidden="true">
+          <div className="scene2-blink__lid scene2-blink__lid--top" />
+          <div className="scene2-blink__lid scene2-blink__lid--bottom" />
+        </div>
       )}
 
       <div

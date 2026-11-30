@@ -6,33 +6,33 @@ const KEY_SLOTS = [
     slotIndex: 0,
     id: 'piece-bow',
     label: 'Ornate Bow',
-    viewBox: '0 0 118 120',
+    viewBox: '0 0 116 120',
     clipX: 0,
-    clipW: 118,
+    clipW: 116,
   },
   {
     slotIndex: 1,
     id: 'piece-collar',
     label: 'Upper Collar',
-    viewBox: '115 0 92 120',
-    clipX: 115,
-    clipW: 92,
+    viewBox: '116 0 90 120',
+    clipX: 116,
+    clipW: 90,
   },
   {
     slotIndex: 2,
     id: 'piece-stem',
     label: 'Engraved Stem',
-    viewBox: '204 0 92 120',
-    clipX: 204,
-    clipW: 92,
+    viewBox: '206 0 90 120',
+    clipX: 206,
+    clipW: 90,
   },
   {
     slotIndex: 3,
     id: 'piece-bit',
     label: 'Key Bit & Teeth',
-    viewBox: '293 0 107 120',
-    clipX: 293,
-    clipW: 107,
+    viewBox: '296 0 104 120',
+    clipX: 296,
+    clipW: 104,
   },
 ];
 
@@ -304,7 +304,24 @@ export function KeyPuzzlePanel({
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <g opacity="0.22">
-                    <AntiqueKeyArtwork idPrefix="silhouette" />
+                    {KEY_SLOTS.map(
+                      (slot, idx) =>
+                        !placedSlots[idx] && (
+                          <g key={`sil-${slot.id}`}>
+                            <clipPath id={`sil-clip-${idx}`}>
+                              <rect
+                                x={slot.clipX}
+                                y="0"
+                                width={slot.clipW}
+                                height="120"
+                              />
+                            </clipPath>
+                            <g clipPath={`url(#sil-clip-${idx})`}>
+                              <AntiqueKeyArtwork idPrefix={`sil-${idx}`} />
+                            </g>
+                          </g>
+                        )
+                    )}
                   </g>
                 </svg>
 
@@ -332,6 +349,7 @@ export function KeyPuzzlePanel({
                       {isFilled ? (
                         <svg
                           viewBox={slot.viewBox}
+                          preserveAspectRatio="none"
                           className="key-fragment-svg"
                           xmlns="http://www.w3.org/2000/svg"
                         >

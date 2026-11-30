@@ -218,9 +218,14 @@ export function BedSearchPanel({
               hasIlluminatedBox ? ' underbed-box-hotspot--found' : ''
             }`}
             onClick={onDiscoverBox}
+            disabled={!hasIlluminatedBox}
             aria-label="Retrieve hidden locked wooden box"
           >
-            <span className="underbed-box-hotspot__glint" aria-hidden="true" />
+            <span className="underbed-box-hotspot__reticle" aria-hidden="true">
+              <span className="underbed-box-hotspot__reticle-outer" />
+              <span className="underbed-box-hotspot__reticle-ring" />
+              <span className="underbed-box-hotspot__reticle-dot" />
+            </span>
             <span className="underbed-box-hotspot__label">
               Inspect wooden box
             </span>

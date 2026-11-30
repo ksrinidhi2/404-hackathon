@@ -23,15 +23,23 @@ export function Scene2DialogueView({
   isTransitioning = false,
 }) {
   const [step, setStep] = useState(0);
+  const [hasSkippedToFinal, setHasSkippedToFinal] = useState(false);
   const currentLine = DIALOGUE_LINES[step] ?? '';
+  const isShowingFinalImmediate = hasSkippedToFinal && step === 3;
   const containerRef = useRef(null);
   const rafRef = useRef(null);
 
-  const { displayedText, isComplete, revealAll } = useTypewriter(currentLine, {
-    speedMs: 32,
-    startDelayMs: step === 0 ? 450 : 240,
-    onTick: onPlayTypeTick,
-  });
+  const { displayedText, isComplete, revealAll } = useTypewriter(
+    isShowingFinalImmediate ? '' : currentLine,
+    {
+      speedMs: 32,
+      startDelayMs: step === 0 ? 450 : 240,
+      onTick: isShowingFinalImmediate ? undefined : onPlayTypeTick,
+    }
+  );
+
+  const shownText = isShowingFinalImmediate ? currentLine : displayedText;
+  const lineComplete = isShowingFinalImmediate || isComplete;
 
   // Preload upcoming corridor & bedroom assets silently
   useEffect(() => {
@@ -91,11 +99,19 @@ export function Scene2DialogueView({
   const handleChooseYes = (event) => {
     event.stopPropagation();
     if (isTransitioning || step !== 3) return;
+    setHasSkippedToFinal(false);
     setStep(4);
   };
 
+  const handleSkipDialogue = (event) => {
+    event.stopPropagation();
+    if (isTransitioning || step >= 3) return;
+    setHasSkippedToFinal(true);
+    setStep(3);
+  };
+
   const handleBoxClick = () => {
-    if (!isComplete) {
+    if (!lineComplete) {
       revealAll();
     }
   };
@@ -114,7 +130,6 @@ export function Scene2DialogueView({
             className="scene2-bg-image scene2-dialogue__image"
             draggable="false"
           />
-          <div className="scene2-dialogue__eyelid-shadow" />
         </div>
         <div className="scene2-dialogue__face-light" />
         <div className="scene2-vignette" />
@@ -128,13 +143,12 @@ export function Scene2DialogueView({
       >
         <DialogueBox
           speaker="Receptionist"
-          showPointer
           className="scene2-dialogue__box"
           onClick={handleBoxClick}
         >
           <p className="scene2-dialogue__text" aria-live="polite">
-            {displayedText}
-            {!isComplete && (
+            {shownText}
+            {!lineComplete && (
               <span className="scene2-dialogue__cursor" aria-hidden="true" />
             )}
           </p>
@@ -152,10 +166,19 @@ export function Scene2DialogueView({
                   »
                 </span>
               </button>
+
+              <button
+                type="button"
+                className="scene2-skip-btn"
+                onClick={handleSkipDialogue}
+                disabled={isTransitioning}
+              >
+                SKIP DIALOGUE »
+              </button>
             </div>
           )}
 
-          {step === 3 && isComplete && (
+          {step === 3 && lineComplete && (
             <div className="scene2-choices">
               <div className="scene2-choices__buttons">
                 <button

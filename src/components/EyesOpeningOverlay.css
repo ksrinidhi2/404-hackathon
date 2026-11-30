@@ -8,47 +8,114 @@
 
 .eyes-overlay__lid {
   position: absolute;
-  left: -4%;
-  width: 108%;
-  height: 58%;
+  left: -10%;
+  width: 120%;
+  height: 62%;
   background-color: var(--color-black);
+  filter: blur(10px);
   will-change: transform, opacity;
-  transition:
-    transform 2.35s cubic-bezier(0.22, 0.75, 0.25, 1),
-    opacity 2.1s ease-out;
 }
 
-/* Soft feathered inner edge so eyelids feel natural, not mechanical */
+/* Soft curved feathered edges so eyelids feel natural */
 .eyes-overlay__lid--top {
-  top: -6%;
-  transform: translateY(0);
-  box-shadow: 0 28px 54px 26px rgba(0, 0, 0, 0.96);
+  top: -8%;
+  border-bottom-left-radius: 50% 18%;
+  border-bottom-right-radius: 50% 18%;
+  box-shadow: 0 26px 52px 24px rgba(0, 0, 0, 0.96);
+  transform: translateY(0%);
 }
 
 .eyes-overlay__lid--bottom {
-  bottom: -6%;
-  transform: translateY(0);
-  box-shadow: 0 -28px 54px 26px rgba(0, 0, 0, 0.96);
+  bottom: -8%;
+  border-top-left-radius: 50% 18%;
+  border-top-right-radius: 50% 18%;
+  box-shadow: 0 -26px 52px 24px rgba(0, 0, 0, 0.96);
+  transform: translateY(0%);
 }
 
 .eyes-overlay--open .eyes-overlay__lid--top {
-  transform: translateY(-122%);
-  opacity: 0.1;
+  animation: wake-eyelid-top 2.7s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
 }
 
 .eyes-overlay--open .eyes-overlay__lid--bottom {
-  transform: translateY(122%);
-  opacity: 0.1;
+  animation: wake-eyelid-bottom 2.7s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+@keyframes wake-eyelid-top {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-95%);
+    opacity: 0.92;
+  }
+  44%,
+  49% {
+    transform: translateY(-8%);
+    opacity: 1;
+  }
+  64% {
+    transform: translateY(-108%);
+    opacity: 0.72;
+  }
+  76%,
+  80% {
+    transform: translateY(-18%);
+    opacity: 0.98;
+  }
+  94%,
+  100% {
+    transform: translateY(-125%);
+    opacity: 0;
+  }
+}
+
+@keyframes wake-eyelid-bottom {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(95%);
+    opacity: 0.92;
+  }
+  44%,
+  49% {
+    transform: translateY(8%);
+    opacity: 1;
+  }
+  64% {
+    transform: translateY(108%);
+    opacity: 0.72;
+  }
+  76%,
+  80% {
+    transform: translateY(18%);
+    opacity: 0.98;
+  }
+  94%,
+  100% {
+    transform: translateY(125%);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eyes-overlay__lid {
-    transition: opacity 0.4s ease-out;
-  }
-
+  .eyes-overlay__lid--top,
+  .eyes-overlay__lid--bottom,
   .eyes-overlay--open .eyes-overlay__lid--top,
   .eyes-overlay--open .eyes-overlay__lid--bottom {
+    animation: wake-reduced-fade 0.4s ease-out forwards;
     transform: translateY(0);
+  }
+}
+
+@keyframes wake-reduced-fade {
+  from {
+    opacity: 1;
+  }
+  to {
     opacity: 0;
   }
 }

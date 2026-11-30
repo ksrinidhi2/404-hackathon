@@ -4,66 +4,7 @@
   z-index: 5;
 }
 
-.bedroom-silhouettes-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.room-silhouette-poly {
-  fill: rgba(234, 210, 164, 0);
-  stroke: rgba(234, 210, 164, 0);
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  transition:
-    stroke 0.34s ease,
-    fill 0.34s ease,
-    filter 0.34s ease,
-    opacity 0.34s ease;
-}
-
-.room-silhouette-poly--revealed {
-  fill: rgba(234, 210, 164, 0.045);
-  stroke: rgba(201, 166, 107, 0.44);
-  filter: drop-shadow(0 0 6px rgba(201, 166, 107, 0.25));
-}
-
-.room-silhouette-poly--guided {
-  stroke: rgba(246, 218, 160, 0.72);
-  fill: rgba(234, 210, 164, 0.075);
-  filter: drop-shadow(0 0 10px rgba(234, 198, 128, 0.42));
-}
-
-.room-silhouette-poly--active {
-  fill: rgba(234, 210, 164, 0.09);
-  stroke: rgba(246, 224, 176, 0.88);
-  stroke-width: 2;
-  filter:
-    drop-shadow(0 0 8px rgba(242, 208, 138, 0.55))
-    drop-shadow(0 0 18px rgba(201, 166, 107, 0.32));
-}
-
-.room-silhouette-poly--ringing {
-  fill: rgba(235, 176, 86, 0.12);
-  stroke: rgba(255, 226, 164, 0.9);
-  animation: poly-phone-pulse 1.5s ease-in-out infinite;
-}
-
-.room-silhouette-poly--bell {
-  fill: rgba(255, 226, 164, 0.18);
-  stroke: rgba(255, 240, 196, 0.95);
-  filter: drop-shadow(0 0 16px rgba(255, 222, 148, 0.8));
-}
-
-.room-silhouette-poly--disabled {
-  opacity: 0;
-}
-
-/* Invisible object-bound hit buttons (zero round yellow dots!) */
+/* Invisible object-bound hit buttons */
 .room-hotspot {
   position: absolute;
   z-index: 4;
@@ -83,6 +24,78 @@
   cursor: default;
 }
 
+/* Minimal circular game-style interaction reticle */
+.room-hotspot__reticle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%) scale(0.84);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.24s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.room-hotspot__reticle-outer {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 163, 107, 0.34);
+  animation: reticle-breathe 2.8s ease-in-out infinite;
+}
+
+.room-hotspot__reticle-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 163, 107, 0.88);
+  background: rgba(10, 10, 10, 0.42);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.14s ease;
+}
+
+.room-hotspot__reticle-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e6d0a2;
+  transform: translate(-50%, -50%);
+}
+
+/* Reveal reticle on hover, keyboard focus, ringing phone, or Show Interactive Objects */
+.room-hotspot--lamp-hint:not(:disabled) .room-hotspot__reticle {
+  opacity: 0.72;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.room-hotspot:hover:not(:disabled) .room-hotspot__reticle,
+.room-hotspot:focus-visible:not(:disabled) .room-hotspot__reticle,
+.room-hotspot--ringing:not(:disabled) .room-hotspot__reticle,
+.room-hotspot--bell:not(:disabled) .room-hotspot__reticle,
+.bedroom-hotspots--reveal-all .room-hotspot:not(:disabled) .room-hotspot__reticle {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.room-hotspot:hover:not(:disabled) .room-hotspot__reticle-ring,
+.room-hotspot:focus-visible:not(:disabled) .room-hotspot__reticle-ring {
+  border-color: #e6d0a2;
+  background: rgba(12, 10, 10, 0.56);
+}
+
+/* Brief ring contraction on click / tap */
+.room-hotspot:active:not(:disabled) .room-hotspot__reticle,
+.room-hotspot--clicked .room-hotspot__reticle {
+  transform: translate(-50%, -50%) scale(0.76);
+  transition-duration: 0.1s;
+}
+
 .room-hotspot--ringing {
   z-index: 8;
   animation: telephone-jitter 0.38s ease-in-out infinite;
@@ -90,78 +103,66 @@
 
 .room-hotspot__answer-badge {
   position: absolute;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%);
-  padding: 0.3rem 0.78rem;
-  border: 1px solid rgba(234, 210, 164, 0.82);
+  padding: 0.3rem 0.74rem;
+  border: 1px solid rgba(196, 163, 107, 0.72);
   border-radius: 3px;
-  background: rgba(24, 7, 10, 0.94);
-  color: var(--color-gold-bright);
+  background: rgba(14, 10, 10, 0.9);
+  color: #e6d0a2;
   font-family: var(--font-serif);
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.9),
-    0 0 16px rgba(234, 196, 122, 0.36);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
   white-space: nowrap;
   pointer-events: none;
 }
 
-/* Subtle refined floating label appearing only on hover or keyboard focus */
+/* Subtle interaction label positioned above the reticle */
 .room-hotspot__label {
   position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
   z-index: 12;
   display: inline-flex;
   align-items: center;
-  padding: 0.34rem 0.76rem;
-  border: 1px solid rgba(201, 166, 107, 0.68);
+  padding: 0.3rem 0.72rem;
+  border: 1px solid rgba(196, 163, 107, 0.52);
   border-radius: 3px;
-  background: rgba(14, 7, 9, 0.92);
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.88),
-    0 0 14px rgba(201, 166, 107, 0.2);
+  background: rgba(10, 10, 10, 0.88);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
+  transform: translate(-50%, 4px);
   transition:
-    opacity 0.24s ease,
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.room-hotspot--label-top .room-hotspot__label {
-  bottom: calc(100% + 6px);
-  left: 50%;
-  transform: translate(-50%, 6px);
+    opacity 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .room-hotspot--label-left .room-hotspot__label {
-  right: calc(100% + 8px);
-  top: 50%;
-  transform: translate(6px, -50%);
+  left: auto;
+  right: -6px;
+  transform: translate(0, 4px);
 }
 
-.room-hotspot:hover .room-hotspot__label,
-.room-hotspot:focus-visible .room-hotspot__label {
+.room-hotspot:hover:not(:disabled) .room-hotspot__label,
+.room-hotspot:focus-visible:not(:disabled) .room-hotspot__label {
   opacity: 1;
-}
-
-.room-hotspot--label-top:hover .room-hotspot__label,
-.room-hotspot--label-top:focus-visible .room-hotspot__label {
   transform: translate(-50%, 0);
 }
 
-.room-hotspot--label-left:hover .room-hotspot__label,
-.room-hotspot--label-left:focus-visible .room-hotspot__label {
-  transform: translate(0, -50%);
+.room-hotspot--label-left:hover:not(:disabled) .room-hotspot__label,
+.room-hotspot--label-left:focus-visible:not(:disabled) .room-hotspot__label {
+  transform: translate(0, 0);
 }
 
 .room-hotspot__action {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  color: var(--color-gold-bright);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: #e6d0a2;
 }
 
 /* Mobile portrait touch aid: enlarge minimum tap hit padding gently */
@@ -172,13 +173,15 @@
   }
 }
 
-@keyframes poly-phone-pulse {
+@keyframes reticle-breathe {
   0%,
   100% {
-    filter: drop-shadow(0 0 6px rgba(235, 168, 78, 0.35));
+    opacity: 0.28;
+    transform: scale(0.94);
   }
   50% {
-    filter: drop-shadow(0 0 18px rgba(255, 224, 152, 0.85));
+    opacity: 0.62;
+    transform: scale(1.12);
   }
 }
 
@@ -195,9 +198,19 @@
   }
 }
 
+.scene-bedroom--reduced .room-hotspot__reticle-outer {
+  animation: none;
+  opacity: 0.38;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .room-hotspot--ringing,
-  .room-silhouette-poly--ringing {
+  .room-hotspot__reticle-outer {
     animation: none;
+  }
+
+  .room-hotspot__reticle,
+  .room-hotspot__label {
+    transition-duration: 0.12s;
   }
 }
