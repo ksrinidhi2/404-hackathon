@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hotel-404-v13';
+const CACHE_NAME = 'hotel-404-v14';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -50,6 +50,9 @@ const PRECACHE_URLS = [
   '/audio/key-restored.wav',
   '/audio/ending-light.wav',
   '/audio/ending-peaceful.wav',
+  '/images/hotel-exterior-mobile.png',
+  '/images/room-key-mobile.png',
+  '/images/underbed-mobile.png',
 ];
 
 self.addEventListener('install', (event) => {

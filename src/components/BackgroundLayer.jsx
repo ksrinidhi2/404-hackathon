@@ -14,12 +14,18 @@ export function BackgroundLayer({ isEntering = false }) {
     >
       <div className="background-layer__parallax">
         <div className="background-layer__zoom">
-          <img
-            src="/images/hotel-exterior.jpg"
-            alt=""
-            className="background-layer__image"
-            draggable="false"
-          />
+          <picture>
+            <source
+              srcSet="/images/hotel-exterior-mobile.png"
+              media="(max-width: 768px) and (orientation: portrait)"
+            />
+            <img
+              src="/images/hotel-exterior.jpg"
+              alt=""
+              className="background-layer__image"
+              draggable="false"
+            />
+          </picture>
 
           {/* Flickering warm candle glow & occasional standing figure in upper arched window */}
           <div className="background-layer__window-glow">

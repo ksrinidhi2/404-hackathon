@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './BedSearchPanel.css';
 
-const BOX_POS = { x: 72.5, y: 62.5 };
+// Desktop/landscape coordinate space (image 1376×768)
+const BOX_POS_DESKTOP = { x: 72.5, y: 62.5 };
+// Mobile-portrait coordinate space (image 941×1672 — wooden box ~x:51%, y:57%)
+const BOX_POS_MOBILE = { x: 51, y: 57 };
+
 const ILLUMINATE_RADIUS_PCT = 18;
 
 const UNDERBED_DUST = [
@@ -12,12 +16,30 @@ const UNDERBED_DUST = [
   { id: 5, x: '35%', y: '78%', s: '2px', d: '7.6s' },
 ];
 
+function useMobilePortrait() {
+  const mq =
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 768px) and (orientation: portrait)')
+      : null;
+  const [isMobilePortrait, setIsMobilePortrait] = useState(
+    () => mq?.matches ?? false
+  );
+  useEffect(() => {
+    if (!mq) return;
+    const handler = (e) => setIsMobilePortrait(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return isMobilePortrait;
+}
+
 /**
  * BedSearchPanel
  * Continuous cinematic under-bed sequence:
  * Stage 2 (crouch): bedside bending perspective (/images/bedside-crouch.jpg)
  * Stage 3/4 (underbed): photorealistic under-bed close-up (/images/object-underbed-closeup.jpg)
- * where image, flashlight beam, and wooden box hitbox share the exact 1376x768 coordinate system.
+ * where image, flashlight beam, and wooden box hitbox share the exact coordinate system.
+ * On mobile portrait, uses /images/underbed-mobile.png (941×1672).
  */
 export function BedSearchPanel({
   telephoneTransmissionReceived,
@@ -25,6 +47,9 @@ export function BedSearchPanel({
   onBeginReverseReturn,
   onClose,
 }) {
+  const isMobilePortrait = useMobilePortrait();
+  const BOX_POS = isMobilePortrait ? BOX_POS_MOBILE : BOX_POS_DESKTOP;
+
   // 'crouch' -> 'underbed' -> 'reversing'
   const [viewStage, setViewStage] = useState('crouch');
   const [beamPos, setBeamPos] = useState({ x: 64, y: 58 });
@@ -117,14 +142,14 @@ export function BedSearchPanel({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [telephoneTransmissionReceived, triggerSmoothClose, viewStage]);
+  }, [BOX_POS, telephoneTransmissionReceived, triggerSmoothClose, viewStage]);
 
   const checkIllumination = useCallback((xPct, yPct) => {
     const dist = Math.hypot(xPct - BOX_POS.x, yPct - BOX_POS.y);
     if (dist <= ILLUMINATE_RADIUS_PCT) {
       setHasIlluminatedBox(true);
     }
-  }, []);
+  }, [BOX_POS]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const updateBeamFromClient = useCallback(
     (clientX, clientY) => {
@@ -207,18 +232,24 @@ export function BedSearchPanel({
       >
         <div
           ref={stageRef}
-          className="underbed-stage"
+          className={`underbed-stage${isMobilePortrait ? ' underbed-stage--mobile' : ''}`}
           style={{
             '--beam-x': `${beamPos.x}%`,
             '--beam-y': `${beamPos.y}%`,
           }}
         >
-          <img
-            src="/images/object-underbed-closeup.jpg"
-            alt="Dark hardwood floor and burgundy bed overhang beneath the four-poster bed"
-            className="underbed-fullscreen__photo"
-            draggable="false"
-          />
+          <picture>
+            <source
+              srcSet="/images/underbed-mobile.png"
+              media="(max-width: 768px) and (orientation: portrait)"
+            />
+            <img
+              src="/images/object-underbed-closeup.jpg"
+              alt="Dark hardwood floor and burgundy bed overhang beneath the four-poster bed"
+              className="underbed-fullscreen__photo"
+              draggable="false"
+            />
+          </picture>
 
           <div className="underbed-arena__dust" aria-hidden="true">
             {UNDERBED_DUST.map((m) => (
@@ -241,8 +272,8 @@ export function BedSearchPanel({
             <button
               type="button"
               className={`underbed-box-hotspot${
-                hasIlluminatedBox ? ' underbed-box-hotspot--found' : ''
-              }`}
+                isMobilePortrait ? ' underbed-box-hotspot--mobile-portrait' : ''
+              }${hasIlluminatedBox ? ' underbed-box-hotspot--found' : ''}`}
               onClick={handleBoxClick}
               aria-label="Retrieve hidden locked wooden box"
             >

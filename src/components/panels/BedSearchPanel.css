@@ -220,14 +220,40 @@
   transform: translate(-50%, 0);
 }
 
-/* Mobile portrait framing: center on the wooden box (72.5%) so it stays fully visible without stretching or scrolling */
+/* Mobile portrait: use the portrait underbed image (941×1672). Stage fills the full viewport. */
 @media (max-width: 768px) and (orientation: portrait) {
-  .underbed-stage {
+  .underbed-stage--mobile {
+    left: 0;
+    top: 0;
+    transform: none;
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: unset;
+  }
+
+  .underbed-stage--mobile .underbed-fullscreen__photo {
+    object-fit: cover;
+    object-position: 50% 54%;
+  }
+
+  /* Mobile-portrait hotspot calibrated to underbed-mobile.png (941×1672):
+     wooden box occupies approximately left:27% top:49% width:48% height:16% */
+  .underbed-box-hotspot--mobile-portrait {
+    left: 27%;
+    top: 49%;
+    width: 48%;
+    height: 16%;
+  }
+
+  /* Reticle centered on box in portrait image: ~51% x, ~57% y within stage,
+     which is center of hotspot (27%+24% = 51%, 49%+8% = 57%) */
+  .underbed-box-hotspot--mobile-portrait .underbed-box-hotspot__reticle {
     left: 50%;
     top: 50%;
-    transform: translate(-72.5%, -50%);
-    height: 100dvh;
-    width: calc(100dvh * 1376 / 768);
+  }
+
+  .underbed-box-hotspot--mobile-portrait .underbed-box-hotspot__label {
+    left: 50%;
   }
 }
 

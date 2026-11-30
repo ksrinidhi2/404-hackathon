@@ -43,12 +43,18 @@ export function Scene2KeyView({
   return (
     <div className="scene2-subscene scene2-key">
       <div className="scene2-bg-layer" aria-hidden="true">
-        <img
-          src="/images/room-key-hand.jpg"
-          alt=""
-          className="scene2-bg-image scene2-key__image"
-          draggable="false"
-        />
+        <picture>
+          <source
+            srcSet="/images/room-key-mobile.png"
+            media="(max-width: 768px) and (orientation: portrait)"
+          />
+          <img
+            src="/images/room-key-hand.jpg"
+            alt=""
+            className="scene2-bg-image scene2-key__image"
+            draggable="false"
+          />
+        </picture>
         <div className="scene2-vignette" />
       </div>
 
