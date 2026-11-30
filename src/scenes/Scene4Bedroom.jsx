@@ -146,11 +146,13 @@ export function Scene4Bedroom({
   const [reduceEffects, setReduceEffects] = useState(false);
   const [isPortraitGlowing, setIsPortraitGlowing] = useState(false);
   const [showSwipeHint, setShowSwipeHint] = useState(true);
+  const [phoneDirection, setPhoneDirection] = useState(null);
 
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [returnStayOverlay, setReturnStayOverlay] = useState(false);
 
   const stageRef = useRef(null);
+  const viewportRef = useRef(null);
   const rafRef = useRef(null);
   const welcomeTimerRef = useRef(null);
   const entryFlickerTimerRef = useRef(null);
@@ -660,9 +662,54 @@ export function Scene4Bedroom({
     }, RETURN_STAY_MS);
   }, [onPlayDoorCloseLock, onStopNormalClockTick, onUpdateProgress]);
 
+  const updatePhoneDirection = useCallback(() => {
+    if (!isPhoneRingingNow || activePanel === 'telephone') {
+      setPhoneDirection(null);
+      return;
+    }
+
+    const viewport = viewportRef.current;
+    const phoneEl = viewport?.querySelector('[data-hotspot-id="telephone"]');
+    if (!viewport || !phoneEl) {
+      setPhoneDirection(null);
+      return;
+    }
+
+    // Only show directional indicator in mobile horizontal panoramic view
+    if (viewport.scrollWidth <= viewport.clientWidth + 4) {
+      setPhoneDirection(null);
+      return;
+    }
+
+    const viewRect = viewport.getBoundingClientRect();
+    const phoneRect = phoneEl.getBoundingClientRect();
+    const edgeMargin = 24;
+
+    if (phoneRect.right < viewRect.left + edgeMargin) {
+      setPhoneDirection('left');
+    } else if (phoneRect.left > viewRect.right - edgeMargin) {
+      setPhoneDirection('right');
+    } else {
+      setPhoneDirection(null);
+    }
+  }, [activePanel, isPhoneRingingNow]);
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(updatePhoneDirection);
+    window.addEventListener('resize', updatePhoneDirection);
+    window.addEventListener('orientationchange', updatePhoneDirection);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', updatePhoneDirection);
+      window.removeEventListener('orientationchange', updatePhoneDirection);
+    };
+  }, [updatePhoneDirection]);
+
   const handleViewportScroll = useCallback(() => {
     if (showSwipeHint) setShowSwipeHint(false);
-  }, [showSwipeHint]);
+    updatePhoneDirection();
+  }, [showSwipeHint, updatePhoneDirection]);
 
   const activeSimpleHotspot =
     activePanel === 'portrait'
@@ -695,7 +742,7 @@ export function Scene4Bedroom({
         onPointerLeave={handleStagePointerLeave}
         aria-label="Explore Room 404"
       >
-        <div className="bedroom-viewport" onScroll={handleViewportScroll}>
+        <div ref={viewportRef} className="bedroom-viewport" onScroll={handleViewportScroll}>
           <div className="bedroom-canvas">
             <img
               src="/images/room-404-wide.png"
@@ -808,6 +855,23 @@ export function Scene4Bedroom({
           <p className="bedroom-mobile-hint" aria-hidden="true">
             Swipe horizontally to explore Room 404 →
           </p>
+        )}
+
+        {phoneDirection && (
+          <div
+            className={`bedroom-phone-arrow bedroom-phone-arrow--${phoneDirection}`}
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d={phoneDirection === 'left' ? 'M15 5L8 12L15 19' : 'M9 5L16 12L9 19'}
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
         )}
       </main>
 

@@ -167,6 +167,10 @@
   display: none;
 }
 
+.bedroom-phone-arrow {
+  display: none;
+}
+
 /* Subtle contextual hint control */
 .bedroom-hint-wrap {
   position: fixed;
@@ -472,6 +476,60 @@
     font-size: 0.68rem;
     letter-spacing: 0.09em;
   }
+
+  .bedroom-phone-arrow {
+    position: fixed;
+    top: 50%;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    transform: translateY(-50%);
+    color: var(--color-gold);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.92));
+    pointer-events: none;
+  }
+
+  .bedroom-phone-arrow svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bedroom-phone-arrow--left {
+    left: 0.65rem;
+    animation: phone-arrow-pulse-left 1.5s ease-in-out infinite;
+  }
+
+  .bedroom-phone-arrow--right {
+    right: 0.65rem;
+    animation: phone-arrow-pulse-right 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes phone-arrow-pulse-left {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(0, -50%);
+  }
+  50% {
+    opacity: 0.98;
+    transform: translate(-5px, -50%);
+  }
+}
+
+@keyframes phone-arrow-pulse-right {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(0, -50%);
+  }
+  50% {
+    opacity: 0.98;
+    transform: translate(5px, -50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -483,5 +541,11 @@
   .bedroom-caption,
   .bedroom-bell-whisper {
     transition-duration: 0.15s;
+  }
+
+  .bedroom-phone-arrow--left,
+  .bedroom-phone-arrow--right {
+    animation: none;
+    opacity: 0.9;
   }
 }

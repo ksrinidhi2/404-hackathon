@@ -50,6 +50,7 @@
   position: absolute;
   inset: 0;
   z-index: 3;
+  overflow: hidden;
   cursor: crosshair;
   touch-action: none;
   opacity: 0;
@@ -70,12 +71,22 @@
   transition-duration: 0.42s;
 }
 
+/* Shared 1376:768 coordinate space so image, flashlight, and wooden box hitbox never drift */
+.underbed-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, calc(100dvh * 1376 / 768));
+  height: max(100dvh, calc(100vw * 768 / 1376));
+  aspect-ratio: 1376 / 768;
+}
+
 .underbed-fullscreen__photo {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 54% 58%;
+  object-fit: fill;
   user-select: none;
 }
 
@@ -98,28 +109,30 @@
   z-index: 4;
   pointer-events: none;
   background: radial-gradient(
-    circle 185px at var(--beam-x, 24%) var(--beam-y, 56%),
+    circle 185px at var(--beam-x, 64%) var(--beam-y, 58%),
     rgba(255, 234, 190, 0.08) 0%,
     rgba(10, 8, 7, 0.48) 46%,
     rgba(2, 3, 3, 0.96) 79%
   );
 }
 
-/* Invisible contour over the real brass-clasped wooden box in object-underbed-closeup.jpg */
+/* Invisible contour calibrated directly to the wooden box in object-underbed-closeup.jpg */
 .underbed-box-hotspot {
   position: absolute;
-  left: 61%;
+  left: 61.5%;
   top: 52.5%;
-  width: 22.5%;
-  height: 21%;
-  z-index: 5;
+  width: 22.3%;
+  height: 19.8%;
+  z-index: 6;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.underbed-box-hotspot:disabled {
+.underbed-box-hotspot:not(.underbed-box-hotspot--found) {
   cursor: crosshair;
 }
 
@@ -127,11 +140,11 @@
   outline: none;
 }
 
-/* Minimal circular interaction reticle (hidden until illuminated AND hovered/focused) */
+/* Minimal 24px circular interaction reticle (hidden until illuminated AND hovered/focused on desktop) */
 .underbed-box-hotspot__reticle {
   position: absolute;
-  left: 50%;
-  top: 48%;
+  left: 49%;
+  top: 50%;
   width: 24px;
   height: 24px;
   transform: translate(-50%, -50%) scale(0.84);
@@ -182,7 +195,7 @@
 
 .underbed-box-hotspot__label {
   position: absolute;
-  left: 50%;
+  left: 49%;
   bottom: calc(100% + 10px);
   transform: translate(-50%, 4px);
   white-space: nowrap;
@@ -207,17 +220,40 @@
   transform: translate(-50%, 0);
 }
 
+/* Mobile portrait framing: center on the wooden box (72.5%) so it stays fully visible without stretching or scrolling */
+@media (max-width: 768px) and (orientation: portrait) {
+  .underbed-stage {
+    left: 50%;
+    top: 50%;
+    transform: translate(-72.5%, -50%);
+    height: 100dvh;
+    width: calc(100dvh * 1376 / 768);
+  }
+}
+
+/* On touch devices, reveal the reticle once the flashlight discovers the box so users can tap directly */
+@media (hover: none), (pointer: coarse) {
+  .underbed-box-hotspot--found .underbed-box-hotspot__reticle {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 .bed-search-hud {
   position: fixed;
   left: 50%;
-  bottom: clamp(4.6rem, 10.5vh, 6rem);
+  bottom: clamp(4.1rem, 8.5vh, 5.2rem);
   z-index: 10;
   transform: translateX(-50%);
   width: min(640px, 92vw);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.bed-search-hud .puzzle-secondary-btn {
   pointer-events: auto;
 }
 

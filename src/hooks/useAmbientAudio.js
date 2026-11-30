@@ -459,10 +459,10 @@ export function useAmbientAudio(currentScene = SCENES.EXTERIOR) {
     () => stopSfxByNames(['telephoneRing']),
     [stopSfxByNames]
   );
-  const playTelephoneTransmission = useCallback(
-    () => playOneShot('telephoneTransmission'),
-    [playOneShot]
-  );
+  const playTelephoneTransmission = useCallback(() => {
+    stopSfxByNames(['telephoneRing', 'telephoneStatic']);
+    playOneShot('telephoneTransmission');
+  }, [playOneShot, stopSfxByNames]);
   const stopTelephoneTransmission = useCallback(
     () => stopSfxByNames(['telephoneTransmission', 'telephoneStatic']),
     [stopSfxByNames]

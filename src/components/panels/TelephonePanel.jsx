@@ -98,6 +98,7 @@ export function TelephonePanel({
 
     if (isFinalCallActive && !finalCallAnswered) {
       setHandsetLifted(true);
+      onPlayTransmission?.();
 
       if (prefersReducedMotion) {
         setRevealedCount(FINAL_CALL_SCRIPT.length);
@@ -122,6 +123,7 @@ export function TelephonePanel({
       }
     } else if (isBlackoutActive && !transmissionReceived) {
       setHandsetLifted(true);
+      onPlayTransmission?.();
 
 
       if (prefersReducedMotion) {

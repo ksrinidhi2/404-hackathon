@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './BedSearchPanel.css';
 
-const BOX_POS = { x: 72.5, y: 61 };
-const ILLUMINATE_RADIUS_PCT = 20;
+const BOX_POS = { x: 72.5, y: 62.5 };
+const ILLUMINATE_RADIUS_PCT = 18;
 
 const UNDERBED_DUST = [
   { id: 1, x: '22%', y: '34%', s: '2px', d: '7s' },
@@ -17,8 +17,7 @@ const UNDERBED_DUST = [
  * Continuous cinematic under-bed sequence:
  * Stage 2 (crouch): bedside bending perspective (/images/bedside-crouch.jpg)
  * Stage 3/4 (underbed): photorealistic under-bed close-up (/images/object-underbed-closeup.jpg)
- * with smooth interactive circular flashlight over the floorboards and contoured hit region
- * directly around the hidden antique brass-clasped wooden box.
+ * where image, flashlight beam, and wooden box hitbox share the exact 1376x768 coordinate system.
  */
 export function BedSearchPanel({
   telephoneTransmissionReceived,
@@ -28,15 +27,15 @@ export function BedSearchPanel({
 }) {
   // 'crouch' -> 'underbed' -> 'reversing'
   const [viewStage, setViewStage] = useState('crouch');
-  const [beamPos, setBeamPos] = useState({ x: 24, y: 56 });
+  const [beamPos, setBeamPos] = useState({ x: 64, y: 58 });
   const [hasIlluminatedBox, setHasIlluminatedBox] = useState(false);
 
-  const arenaRef = useRef(null);
+  const stageRef = useRef(null);
   const returnRef = useRef(null);
   const stageTimerRef = useRef(null);
   const reverseTimerRef = useRef(null);
 
-  // Advance crouch -> underbed smoothly (~1.05s crouch motion after initial bed zoom)
+  // Advance crouch -> underbed smoothly (~0.98s crouch motion after initial bed zoom)
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia?.(
       '(prefers-reduced-motion: reduce)'
@@ -88,7 +87,7 @@ export function BedSearchPanel({
 
       if (viewStage !== 'underbed' || !telephoneTransmissionReceived) return;
 
-      const step = 8;
+      const step = 6;
       if (
         ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)
       ) {
@@ -97,15 +96,15 @@ export function BedSearchPanel({
           const next = {
             x:
               event.key === 'ArrowLeft'
-                ? Math.max(6, prev.x - step)
+                ? Math.max(4, prev.x - step)
                 : event.key === 'ArrowRight'
-                  ? Math.min(94, prev.x + step)
+                  ? Math.min(96, prev.x + step)
                   : prev.x,
             y:
               event.key === 'ArrowUp'
-                ? Math.max(8, prev.y - step)
+                ? Math.max(6, prev.y - step)
                 : event.key === 'ArrowDown'
-                  ? Math.min(92, prev.y + step)
+                  ? Math.min(94, prev.y + step)
                   : prev.y,
           };
           if (Math.hypot(next.x - BOX_POS.x, next.y - BOX_POS.y) <= ILLUMINATE_RADIUS_PCT) {
@@ -130,16 +129,16 @@ export function BedSearchPanel({
   const updateBeamFromClient = useCallback(
     (clientX, clientY) => {
       if (viewStage !== 'underbed') return;
-      const rect = arenaRef.current?.getBoundingClientRect();
+      const rect = stageRef.current?.getBoundingClientRect();
       if (!rect || rect.width === 0 || rect.height === 0) return;
 
       const xPct = Math.max(
-        4,
-        Math.min(96, ((clientX - rect.left) / rect.width) * 100)
+        2,
+        Math.min(98, ((clientX - rect.left) / rect.width) * 100)
       );
       const yPct = Math.max(
-        6,
-        Math.min(94, ((clientY - rect.top) / rect.height) * 100)
+        2,
+        Math.min(98, ((clientY - rect.top) / rect.height) * 100)
       );
 
       setBeamPos({ x: xPct, y: yPct });
@@ -151,6 +150,30 @@ export function BedSearchPanel({
   const handleKeyboardSweep = () => {
     setBeamPos({ x: BOX_POS.x, y: BOX_POS.y });
     setHasIlluminatedBox(true);
+  };
+
+  const handleBoxClick = (event) => {
+    if (hasIlluminatedBox) {
+      onDiscoverBox();
+      return;
+    }
+
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (
+      rect &&
+      rect.width > 0 &&
+      rect.height > 0 &&
+      event.clientX > 0 &&
+      event.clientY > 0
+    ) {
+      const xPct = ((event.clientX - rect.left) / rect.width) * 100;
+      const yPct = ((event.clientY - rect.top) / rect.height) * 100;
+      if (Math.hypot(xPct - BOX_POS.x, yPct - BOX_POS.y) <= ILLUMINATE_RADIUS_PCT) {
+        setBeamPos({ x: xPct, y: yPct });
+        setHasIlluminatedBox(true);
+        onDiscoverBox();
+      }
+    }
   };
 
   return (
@@ -173,12 +196,7 @@ export function BedSearchPanel({
 
       {/* Stage 3/4: Photorealistic under-bed view & full-screen flashlight arena */}
       <div
-        ref={arenaRef}
         className="underbed-fullscreen"
-        style={{
-          '--beam-x': `${beamPos.x}%`,
-          '--beam-y': `${beamPos.y}%`,
-        }}
         onPointerMove={(e) => updateBeamFromClient(e.clientX, e.clientY)}
         onPointerDown={(e) => updateBeamFromClient(e.clientX, e.clientY)}
         onTouchMove={(e) => {
@@ -187,52 +205,60 @@ export function BedSearchPanel({
           }
         }}
       >
-        <img
-          src="/images/object-underbed-closeup.jpg"
-          alt="Dark hardwood floor and burgundy bed overhang beneath the four-poster bed"
-          className="underbed-fullscreen__photo"
-          draggable="false"
-        />
+        <div
+          ref={stageRef}
+          className="underbed-stage"
+          style={{
+            '--beam-x': `${beamPos.x}%`,
+            '--beam-y': `${beamPos.y}%`,
+          }}
+        >
+          <img
+            src="/images/object-underbed-closeup.jpg"
+            alt="Dark hardwood floor and burgundy bed overhang beneath the four-poster bed"
+            className="underbed-fullscreen__photo"
+            draggable="false"
+          />
 
-        <div className="underbed-arena__dust" aria-hidden="true">
-          {UNDERBED_DUST.map((m) => (
-            <span
-              key={m.id}
-              className="underbed-arena__mote"
-              style={{
-                left: m.x,
-                top: m.y,
-                width: m.s,
-                height: m.s,
-                animationDuration: m.d,
-              }}
-            />
-          ))}
+          <div className="underbed-arena__dust" aria-hidden="true">
+            {UNDERBED_DUST.map((m) => (
+              <span
+                key={m.id}
+                className="underbed-arena__mote"
+                style={{
+                  left: m.x,
+                  top: m.y,
+                  width: m.s,
+                  height: m.s,
+                  animationDuration: m.d,
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Interactive wooden box region locked directly over the mahogany box in photo */}
+          {telephoneTransmissionReceived && viewStage === 'underbed' && (
+            <button
+              type="button"
+              className={`underbed-box-hotspot${
+                hasIlluminatedBox ? ' underbed-box-hotspot--found' : ''
+              }`}
+              onClick={handleBoxClick}
+              aria-label="Retrieve hidden locked wooden box"
+            >
+              <span className="underbed-box-hotspot__reticle" aria-hidden="true">
+                <span className="underbed-box-hotspot__reticle-outer" />
+                <span className="underbed-box-hotspot__reticle-ring" />
+                <span className="underbed-box-hotspot__reticle-dot" />
+              </span>
+              <span className="underbed-box-hotspot__label">
+                Inspect wooden box
+              </span>
+            </button>
+          )}
+
+          <div className="underbed-arena__darkness" aria-hidden="true" />
         </div>
-
-        {/* Interactive wooden box region matched over real mahogany box in photo */}
-        {telephoneTransmissionReceived && viewStage === 'underbed' && (
-          <button
-            type="button"
-            className={`underbed-box-hotspot${
-              hasIlluminatedBox ? ' underbed-box-hotspot--found' : ''
-            }`}
-            onClick={onDiscoverBox}
-            disabled={!hasIlluminatedBox}
-            aria-label="Retrieve hidden locked wooden box"
-          >
-            <span className="underbed-box-hotspot__reticle" aria-hidden="true">
-              <span className="underbed-box-hotspot__reticle-outer" />
-              <span className="underbed-box-hotspot__reticle-ring" />
-              <span className="underbed-box-hotspot__reticle-dot" />
-            </span>
-            <span className="underbed-box-hotspot__label">
-              Inspect wooden box
-            </span>
-          </button>
-        )}
-
-        <div className="underbed-arena__darkness" aria-hidden="true" />
       </div>
 
       {/* Subtle floating captions & accessible action controls */}
