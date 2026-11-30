@@ -19,6 +19,8 @@ export function Scene1Exterior({
   onEnterHotel,
   onStartRain,
   onStopRain,
+  isScareDisabled = false,
+  onToggleScareDisabled,
 }) {
   const sectionRef = useRef(null);
   const rafRef = useRef(null);
@@ -76,6 +78,8 @@ export function Scene1Exterior({
       <HeroContentLayer
         onEnterHotel={onEnterHotel}
         isEntering={isEntering}
+        isScareDisabled={isScareDisabled}
+        onToggleScareDisabled={onToggleScareDisabled}
       />
     </section>
   );

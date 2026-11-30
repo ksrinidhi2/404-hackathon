@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hotel-404-v14';
+const CACHE_NAME = 'hotel-404-v15';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

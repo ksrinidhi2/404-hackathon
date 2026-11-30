@@ -106,6 +106,68 @@
   transform: translateY(0);
 }
 
+/* Scare Advisory & Safe Mode Toggle */
+.hero-content__scare-advisory {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.48rem;
+  margin-top: 1.15rem;
+  padding: 0.55rem 1rem;
+  max-width: min(540px, 92vw);
+  border-radius: 4px;
+  background: rgba(12, 10, 10, 0.78);
+  border: 1px solid rgba(201, 166, 107, 0.32);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content__scare-warning {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.74rem, 1.35vw, 0.84rem);
+  font-style: italic;
+  color: rgba(230, 212, 176, 0.88);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.hero-content__scare-icon {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.hero-content__scare-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hero-content__scare-checkbox {
+  accent-color: #c9a66b;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.hero-content__scare-label {
+  font-family: var(--font-serif);
+  font-size: clamp(0.72rem, 1.25vw, 0.8rem);
+  font-style: italic;
+  color: rgba(201, 166, 107, 0.9);
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+}
+
+.hero-content__scare-toggle:hover .hero-content__scare-label {
+  color: #f2e8d5;
+}
+
 @keyframes hero-reveal {
   from {
     opacity: 0;
@@ -135,6 +197,12 @@
   .hero-content__enter-btn.ornate-button {
     min-width: 210px;
     padding: 0.85rem 2rem;
+  }
+
+  .hero-content__scare-advisory {
+    margin-top: 0.9rem;
+    padding: 0.45rem 0.75rem;
+    max-width: 330px;
   }
 }
 
