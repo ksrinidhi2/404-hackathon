@@ -1,0 +1,205 @@
+.watching-eyes {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.watching-eyes__pair {
+  position: absolute;
+  width: clamp(34px, 3.2vw, 48px);
+  height: auto;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.watching-eyes__pair--amber {
+  filter:
+    drop-shadow(0 0 5px rgba(242, 198, 114, 0.8))
+    drop-shadow(0 0 13px rgba(224, 166, 76, 0.48));
+}
+
+.watching-eyes__pair--amber .watching-eyes__iris {
+  fill: rgba(244, 206, 128, 0.92);
+}
+
+.watching-eyes__pair--crimson {
+  filter:
+    drop-shadow(0 0 5px rgba(218, 102, 86, 0.82))
+    drop-shadow(0 0 13px rgba(176, 56, 48, 0.52));
+}
+
+.watching-eyes__pair--crimson .watching-eyes__iris {
+  fill: rgba(222, 114, 96, 0.9);
+}
+
+.watching-eyes__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.watching-eyes__lid {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.watching-eyes__iris-group {
+  transition: transform 0.14s ease-out;
+}
+
+.watching-eyes__pair--track .watching-eyes__iris-group {
+  transform: translate(
+    calc(var(--eye-x, 0) * 2.4px),
+    calc(var(--eye-y, 0) * 1.4px)
+  );
+}
+
+/* Staggered positions across dark corners, doorframes, and shadows on both sides */
+.watching-eyes__pair--top-left {
+  left: 11%;
+  top: 20%;
+  transform: scale(0.95);
+  animation: eyes-appear-cycle 8.5s ease-in-out 0.35s infinite;
+}
+
+.watching-eyes__pair--top-left .watching-eyes__lid {
+  animation: eyes-blink 8.5s ease-in-out 0.35s infinite;
+}
+
+.watching-eyes__pair--door-left {
+  left: 34%;
+  top: 28%;
+  transform: scale(0.8);
+  animation: eyes-appear-cycle 10.2s ease-in-out 1.4s infinite;
+}
+
+.watching-eyes__pair--door-left .watching-eyes__lid {
+  animation: eyes-blink 10.2s ease-in-out 1.4s infinite;
+}
+
+.watching-eyes__pair--bottom-left {
+  left: 10%;
+  top: 64%;
+  transform: scale(0.92);
+  animation: eyes-appear-cycle 9.4s ease-in-out 2.6s infinite;
+}
+
+.watching-eyes__pair--bottom-left .watching-eyes__lid {
+  animation: eyes-blink 9.4s ease-in-out 2.6s infinite;
+}
+
+.watching-eyes__pair--top-right {
+  right: 11.5%;
+  top: 21%;
+  transform: scale(0.92);
+  animation: eyes-appear-cycle 9.8s ease-in-out 0.9s infinite;
+}
+
+.watching-eyes__pair--top-right .watching-eyes__lid {
+  animation: eyes-blink 9.8s ease-in-out 0.9s infinite;
+}
+
+.watching-eyes__pair--door-right {
+  right: 34%;
+  top: 29%;
+  transform: scale(0.78);
+  animation: eyes-appear-cycle 11s ease-in-out 3.3s infinite;
+}
+
+.watching-eyes__pair--door-right .watching-eyes__lid {
+  animation: eyes-blink 11s ease-in-out 3.3s infinite;
+}
+
+.watching-eyes__pair--bottom-right {
+  right: 11%;
+  top: 62%;
+  transform: scale(0.96);
+  animation: eyes-appear-cycle 8.9s ease-in-out 1.9s infinite;
+}
+
+.watching-eyes__pair--bottom-right .watching-eyes__lid {
+  animation: eyes-blink 8.9s ease-in-out 1.9s infinite;
+}
+
+@keyframes eyes-appear-cycle {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  58% {
+    opacity: 0.86;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes eyes-blink {
+  0%,
+  36%,
+  42%,
+  100% {
+    transform: scaleY(1);
+  }
+  39% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (max-width: 640px) {
+  .watching-eyes__pair {
+    width: 34px;
+  }
+
+  .watching-eyes__pair--top-left {
+    left: 12%;
+    top: 22%;
+  }
+
+  .watching-eyes__pair--door-left {
+    left: 24%;
+    top: 35%;
+  }
+
+  .watching-eyes__pair--bottom-left {
+    left: 11%;
+    top: 58%;
+  }
+
+  .watching-eyes__pair--top-right {
+    right: 12%;
+    top: 23%;
+  }
+
+  .watching-eyes__pair--door-right {
+    right: 24%;
+    top: 39%;
+  }
+
+  .watching-eyes__pair--bottom-right {
+    right: 11%;
+    top: 57%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watching-eyes__pair {
+    animation: none;
+    opacity: 0.72;
+  }
+
+  .watching-eyes__lid {
+    animation: none;
+  }
+
+  .watching-eyes__pair--track .watching-eyes__iris-group {
+    transform: none;
+    transition: none;
+  }
+}

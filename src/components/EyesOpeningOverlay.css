@@ -1,0 +1,54 @@
+.eyes-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.eyes-overlay__lid {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  height: 58%;
+  background-color: var(--color-black);
+  will-change: transform, opacity;
+  transition:
+    transform 2.35s cubic-bezier(0.22, 0.75, 0.25, 1),
+    opacity 2.1s ease-out;
+}
+
+/* Soft feathered inner edge so eyelids feel natural, not mechanical */
+.eyes-overlay__lid--top {
+  top: -6%;
+  transform: translateY(0);
+  box-shadow: 0 28px 54px 26px rgba(0, 0, 0, 0.96);
+}
+
+.eyes-overlay__lid--bottom {
+  bottom: -6%;
+  transform: translateY(0);
+  box-shadow: 0 -28px 54px 26px rgba(0, 0, 0, 0.96);
+}
+
+.eyes-overlay--open .eyes-overlay__lid--top {
+  transform: translateY(-122%);
+  opacity: 0.1;
+}
+
+.eyes-overlay--open .eyes-overlay__lid--bottom {
+  transform: translateY(122%);
+  opacity: 0.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyes-overlay__lid {
+    transition: opacity 0.4s ease-out;
+  }
+
+  .eyes-overlay--open .eyes-overlay__lid--top,
+  .eyes-overlay--open .eyes-overlay__lid--bottom {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,203 @@
+.bedroom-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.bedroom-silhouettes-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.room-silhouette-poly {
+  fill: rgba(234, 210, 164, 0);
+  stroke: rgba(234, 210, 164, 0);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition:
+    stroke 0.34s ease,
+    fill 0.34s ease,
+    filter 0.34s ease,
+    opacity 0.34s ease;
+}
+
+.room-silhouette-poly--revealed {
+  fill: rgba(234, 210, 164, 0.045);
+  stroke: rgba(201, 166, 107, 0.44);
+  filter: drop-shadow(0 0 6px rgba(201, 166, 107, 0.25));
+}
+
+.room-silhouette-poly--guided {
+  stroke: rgba(246, 218, 160, 0.72);
+  fill: rgba(234, 210, 164, 0.075);
+  filter: drop-shadow(0 0 10px rgba(234, 198, 128, 0.42));
+}
+
+.room-silhouette-poly--active {
+  fill: rgba(234, 210, 164, 0.09);
+  stroke: rgba(246, 224, 176, 0.88);
+  stroke-width: 2;
+  filter:
+    drop-shadow(0 0 8px rgba(242, 208, 138, 0.55))
+    drop-shadow(0 0 18px rgba(201, 166, 107, 0.32));
+}
+
+.room-silhouette-poly--ringing {
+  fill: rgba(235, 176, 86, 0.12);
+  stroke: rgba(255, 226, 164, 0.9);
+  animation: poly-phone-pulse 1.5s ease-in-out infinite;
+}
+
+.room-silhouette-poly--bell {
+  fill: rgba(255, 226, 164, 0.18);
+  stroke: rgba(255, 240, 196, 0.95);
+  filter: drop-shadow(0 0 16px rgba(255, 222, 148, 0.8));
+}
+
+.room-silhouette-poly--disabled {
+  opacity: 0;
+}
+
+/* Invisible object-bound hit buttons (zero round yellow dots!) */
+.room-hotspot {
+  position: absolute;
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.room-hotspot:focus-visible {
+  outline: none;
+}
+
+.room-hotspot:disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+.room-hotspot--ringing {
+  z-index: 8;
+  animation: telephone-jitter 0.38s ease-in-out infinite;
+}
+
+.room-hotspot__answer-badge {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.3rem 0.78rem;
+  border: 1px solid rgba(234, 210, 164, 0.82);
+  border-radius: 3px;
+  background: rgba(24, 7, 10, 0.94);
+  color: var(--color-gold-bright);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.9),
+    0 0 16px rgba(234, 196, 122, 0.36);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Subtle refined floating label appearing only on hover or keyboard focus */
+.room-hotspot__label {
+  position: absolute;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.76rem;
+  border: 1px solid rgba(201, 166, 107, 0.68);
+  border-radius: 3px;
+  background: rgba(14, 7, 9, 0.92);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.88),
+    0 0 14px rgba(201, 166, 107, 0.2);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.24s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.room-hotspot--label-top .room-hotspot__label {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+}
+
+.room-hotspot--label-left .room-hotspot__label {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translate(6px, -50%);
+}
+
+.room-hotspot:hover .room-hotspot__label,
+.room-hotspot:focus-visible .room-hotspot__label {
+  opacity: 1;
+}
+
+.room-hotspot--label-top:hover .room-hotspot__label,
+.room-hotspot--label-top:focus-visible .room-hotspot__label {
+  transform: translate(-50%, 0);
+}
+
+.room-hotspot--label-left:hover .room-hotspot__label,
+.room-hotspot--label-left:focus-visible .room-hotspot__label {
+  transform: translate(0, -50%);
+}
+
+.room-hotspot__action {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  color: var(--color-gold-bright);
+}
+
+/* Mobile portrait touch aid: enlarge minimum tap hit padding gently */
+@media (max-width: 768px) {
+  .room-hotspot {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@keyframes poly-phone-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(235, 168, 78, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 224, 152, 0.85));
+  }
+}
+
+@keyframes telephone-jitter {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.5px, -1px);
+  }
+  75% {
+    transform: translate(1.5px, 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-hotspot--ringing,
+  .room-silhouette-poly--ringing {
+    animation: none;
+  }
+}

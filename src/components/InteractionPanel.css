@@ -1,0 +1,31 @@
+.portrait-scene__photo {
+  object-position: 78.2% 33.5%;
+  transform-origin: 78.2% 33.5%;
+  transform: scale(2.55);
+  filter: brightness(0.84) contrast(1.06);
+  animation: portrait-camera-push 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.portrait-scene__stage {
+  justify-content: flex-end;
+  padding-bottom: clamp(5.2rem, 11vh, 7.2rem);
+}
+
+.portrait-scene__whisper {
+  max-width: 46ch;
+}
+
+@keyframes portrait-camera-push {
+  from {
+    transform: scale(2);
+  }
+  to {
+    transform: scale(2.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-scene__photo {
+    animation: none;
+  }
+}

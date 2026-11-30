@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Environment and sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Hosting & deployment
+.vercel/
+
+# macOS & OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Temporary and cache files
+.vite/
+.cache/
+.eslintcache
+.turbo/
+coverage/
+.tmp/
+tmp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

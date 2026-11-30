@@ -1,0 +1,75 @@
+.portrait-eyes {
+  position: absolute;
+  left: 76.78%;
+  top: 30.12%;
+  width: 1.62%;
+  transform: rotate(-6deg);
+  transform-origin: center center;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.88;
+  filter: contrast(1.05) brightness(0.84);
+}
+
+.portrait-eyes svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Smooth tracking toward cursor AND gradual drift back to center when cursor leaves */
+.portrait-eyes__iris {
+  transform: translate(
+    calc(var(--room-eye-x, 0) * 1.45px),
+    calc(var(--room-eye-y, 0) * 0.85px)
+  );
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-eyes__lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: portrait-eyelid-blink 7.4s ease-in-out 1.6s infinite;
+}
+
+.portrait-eyes--frozen .portrait-eyes__iris {
+  transform: translate(0, 0);
+}
+
+.portrait-eyes--frozen .portrait-eyes__lid {
+  animation: none;
+  transform: scaleY(0);
+}
+
+.scene-bedroom--blackout .portrait-eyes {
+  opacity: 0.24;
+}
+
+@keyframes portrait-eyelid-blink {
+  0%,
+  44%,
+  48%,
+  91%,
+  96%,
+  100% {
+    transform: scaleY(0);
+  }
+  46% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-eyes__iris {
+    transform: none;
+    transition: none;
+  }
+
+  .portrait-eyes__lid {
+    animation: none;
+  }
+}

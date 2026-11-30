@@ -1,0 +1,159 @@
+/* Shared immersive full-screen spatial close-up stage for Scene 4 object interactions */
+.scene-closeup {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #040505;
+  color: var(--color-ivory);
+  animation: closeup-fade-in 0.42s ease-out forwards;
+}
+
+.scene-closeup__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene-closeup__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.scene-closeup__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 74% 68% at 50% 48%,
+    rgba(0, 0, 0, 0.14) 22%,
+    rgba(3, 6, 6, 0.62) 72%,
+    rgba(2, 3, 3, 0.92) 100%
+  );
+}
+
+.scene-closeup__stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4.2rem, 8vh, 5.2rem) clamp(1rem, 3.5vw, 2.5rem)
+    clamp(4.4rem, 9vh, 5.6rem);
+  overflow-y: auto;
+}
+
+.closeup-return-btn {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1rem, 3vh, 1.85rem);
+  z-index: 12;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.56rem 1.45rem;
+  border: 1px solid rgba(201, 166, 107, 0.52);
+  border-radius: 999px;
+  background: rgba(8, 10, 9, 0.86);
+  backdrop-filter: blur(5px);
+  color: var(--color-gold-bright);
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.84);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.closeup-return-btn:hover:not(:disabled),
+.closeup-return-btn:focus-visible:not(:disabled) {
+  border-color: var(--color-gold-bright);
+  background: rgba(34, 12, 17, 0.92);
+  color: #fff6e0;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.9),
+    0 0 14px rgba(201, 166, 107, 0.28);
+}
+
+.closeup-return-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.closeup-caption {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.02rem, 1.8vw, 1.26rem);
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--color-gold-bright);
+  text-align: center;
+  text-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.98),
+    0 0 22px rgba(0, 0, 0, 0.92);
+}
+
+.puzzle-secondary-btn {
+  padding: 0.62rem 1.35rem;
+  border: 1px solid rgba(201, 166, 107, 0.54);
+  border-radius: 3px;
+  background: rgba(12, 7, 9, 0.84);
+  backdrop-filter: blur(4px);
+  color: var(--color-gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.puzzle-secondary-btn:hover:not(:disabled),
+.puzzle-secondary-btn:focus-visible:not(:disabled) {
+  border-color: var(--color-gold-bright);
+  background: rgba(40, 12, 18, 0.92);
+  color: #fff4da;
+  box-shadow: 0 0 16px rgba(201, 166, 107, 0.3);
+}
+
+.puzzle-secondary-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+@keyframes closeup-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-closeup {
+    animation-duration: 0.2s;
+  }
+}

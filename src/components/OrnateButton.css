@@ -1,0 +1,128 @@
+.ornate-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  padding: 0.95rem 2.75rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 3px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    var(--color-burgundy-rich) 0%,
+    var(--color-burgundy) 55%,
+    var(--color-burgundy-dark) 100%
+  );
+  color: var(--color-gold-bright);
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.35vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.72),
+    inset 0 0 14px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(138, 108, 62, 0.25);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Inner antique-gold filigree inset border */
+.ornate-button__frame {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201, 166, 107, 0.48);
+  border-radius: 1px;
+  pointer-events: none;
+  transition: border-color 0.35s ease;
+}
+
+.ornate-button__label {
+  position: relative;
+  z-index: 1;
+}
+
+.ornate-button__flourish {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.ornate-button__flourish--left {
+  left: -0.45rem;
+}
+
+.ornate-button__flourish--right {
+  right: -0.45rem;
+}
+
+/* Gentle golden glow on hover and keyboard focus */
+.ornate-button:hover:not(:disabled),
+.ornate-button:focus-visible:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--color-gold-bright);
+  color: #fff2d6;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #6e1828 0%,
+    #52101d 55%,
+    #31080f 100%
+  );
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.8),
+    0 0 22px rgba(201, 166, 107, 0.34),
+    0 0 42px rgba(235, 168, 78, 0.16),
+    inset 0 0 18px rgba(234, 210, 164, 0.14);
+}
+
+.ornate-button:hover:not(:disabled) .ornate-button__frame,
+.ornate-button:focus-visible:not(:disabled) .ornate-button__frame {
+  border-color: rgba(234, 210, 164, 0.78);
+}
+
+.ornate-button:hover:not(:disabled) .ornate-button__flourish,
+.ornate-button:focus-visible:not(:disabled) .ornate-button__flourish {
+  color: var(--color-gold-bright);
+  text-shadow: 0 0 10px rgba(234, 210, 164, 0.7);
+}
+
+.ornate-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ornate-button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .ornate-button {
+    min-width: 210px;
+    padding: 0.85rem 2rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ornate-button {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .ornate-button:hover:not(:disabled),
+  .ornate-button:focus-visible:not(:disabled) {
+    transform: none;
+  }
+}

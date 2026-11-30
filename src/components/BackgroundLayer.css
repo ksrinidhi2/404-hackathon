@@ -1,0 +1,235 @@
+.background-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  overflow: hidden;
+  background-color: var(--color-black);
+  pointer-events: none;
+  opacity: 0;
+  animation: bg-fade-in var(--reveal-bg-duration) ease-out var(--reveal-bg-delay)
+    forwards;
+}
+
+.background-layer__parallax {
+  width: 100%;
+  height: 100%;
+  transform: translate3d(
+    calc(var(--ext-px, 0) * -9px),
+    calc(var(--ext-py, 0) * -6px),
+    0
+  ) scale(1.03);
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.background-layer__zoom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: scale(1);
+  transform-origin: 50% 46%;
+  animation: bg-slow-zoom 28s ease-out var(--reveal-bg-delay) forwards;
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.background-layer--entering .background-layer__zoom {
+  transform: scale(1.09);
+}
+
+.background-layer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  user-select: none;
+  filter: contrast(1.04) saturate(0.96);
+}
+
+/* Flickering upper window light & faint silhouette inside the upper pane */
+.background-layer__window-glow {
+  position: absolute;
+  left: 58.2%;
+  top: 29.5%;
+  width: 5.8%;
+  height: 10.5%;
+  border-radius: 48% 48% 4px 4px;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    rgba(246, 194, 114, 0.34) 0%,
+    rgba(218, 148, 66, 0.14) 55%,
+    transparent 82%
+  );
+  mix-blend-mode: screen;
+  overflow: hidden;
+  animation: window-light-flicker 7.5s ease-in-out infinite;
+}
+
+.background-layer__window-figure {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 48%;
+  height: 76%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 10% 10% / 32% 32% 10% 10%;
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    rgba(6, 8, 9, 0.92) 0%,
+    rgba(6, 8, 9, 0.85) 55%,
+    transparent 92%
+  );
+  filter: blur(1.4px);
+  opacity: 0;
+  animation: window-figure-pass 19s ease-in-out 4s infinite;
+}
+
+/* Wet cobblestone reflections near bottom drive */
+.background-layer__pavement-glint {
+  position: absolute;
+  left: 30%;
+  bottom: 4%;
+  width: 40%;
+  height: 20%;
+  background:
+    radial-gradient(
+      ellipse 35% 18% at 48% 48%,
+      rgba(226, 174, 96, 0.14) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 52% 24% at 42% 72%,
+      rgba(176, 206, 224, 0.08) 0%,
+      transparent 80%
+    );
+  mix-blend-mode: screen;
+  animation: pavement-shimmer 5.2s ease-in-out infinite;
+}
+
+/* Deep emerald & charcoal edge framing + moonlight/amber balance */
+.background-layer__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 72% 62% at 50% 48%,
+      rgba(7, 22, 17, 0) 38%,
+      rgba(6, 16, 13, 0.56) 78%,
+      rgba(3, 5, 5, 0.88) 100%
+    ),
+    radial-gradient(
+      circle at 30% 10%,
+      var(--color-moonlight-cold) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 50% 56%,
+      var(--color-amber-warm) 0%,
+      transparent 46%
+    );
+}
+
+/* Subtle bottom gradient scrim to anchor typography over the wet cobblestones */
+.background-layer__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(7, 22, 17, 0.06) 28%,
+    rgba(7, 16, 13, 0.28) 58%,
+    rgba(5, 7, 7, 0.78) 84%,
+    rgba(2, 3, 3, 0.92) 100%
+  );
+}
+
+@keyframes bg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bg-slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes window-light-flicker {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  24% {
+    opacity: 0.92;
+  }
+  27% {
+    opacity: 0.42;
+  }
+  31% {
+    opacity: 0.88;
+  }
+  68% {
+    opacity: 0.72;
+  }
+  72% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes window-figure-pass {
+  0%,
+  64%,
+  100% {
+    opacity: 0;
+    transform: translateX(-62%);
+  }
+  72%,
+  82% {
+    opacity: 0.78;
+    transform: translateX(-50%);
+  }
+  90% {
+    opacity: 0;
+    transform: translateX(-38%);
+  }
+}
+
+@keyframes pavement-shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleX(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.03);
+  }
+}
+
+@media (max-width: 768px) {
+  .background-layer__image {
+    object-position: 50% 36%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-layer {
+    animation: bg-fade-in 0.4s ease-out forwards;
+  }
+  .background-layer__parallax,
+  .background-layer__zoom,
+  .background-layer__window-glow,
+  .background-layer__window-figure,
+  .background-layer__pavement-glint {
+    animation: none;
+    transform: none;
+  }
+}

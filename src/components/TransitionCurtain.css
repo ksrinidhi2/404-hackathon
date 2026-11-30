@@ -1,0 +1,20 @@
+.transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  background-color: var(--color-black);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-curtain--black {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-curtain {
+    transition-duration: 0.35s;
+  }
+}

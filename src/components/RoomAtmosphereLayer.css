@@ -1,0 +1,462 @@
+.room-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Continuous falling rain confined to the tall left arched windows */
+.room-atmosphere__window-rain {
+  position: absolute;
+  left: 10%;
+  top: 2%;
+  width: 17%;
+  height: 64%;
+  overflow: hidden;
+  transform: skewY(8deg);
+  opacity: 0.72;
+}
+
+.room-atmosphere__rain-streak {
+  position: absolute;
+  top: -70px;
+  width: 1px;
+  height: 54px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(202, 224, 240, 0.56) 65%,
+    rgba(232, 246, 255, 0.12) 100%
+  );
+  transform: rotate(9deg);
+  animation: bedroom-rain-fall linear infinite;
+}
+
+.room-atmosphere__droplets {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 22% 31%, rgba(210, 232, 248, 0.45) 1px, transparent 1.6px),
+    radial-gradient(circle at 58% 48%, rgba(210, 232, 248, 0.38) 1px, transparent 1.8px),
+    radial-gradient(circle at 74% 66%, rgba(210, 232, 248, 0.42) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 38% 72%, rgba(210, 232, 248, 0.35) 1px, transparent 1.6px);
+  animation: droplets-shimmer 4.9s ease-in-out infinite alternate;
+}
+
+/* Cold moonlight shaft entering bedroom across desk and rug */
+.room-atmosphere__moonlight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(182, 210, 234, 0.11) 8%,
+    rgba(164, 198, 226, 0.05) 32%,
+    transparent 56%
+  );
+  mix-blend-mode: screen;
+  animation: moonlight-breathe 11.4s ease-in-out infinite;
+}
+
+/* Gentle curtain breeze sway with feathered edges so no seam shows over draperies */
+.room-atmosphere__curtains {
+  position: absolute;
+  left: 3%;
+  top: 0;
+  width: 25%;
+  height: 76%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 218, 232, 0.06) 24%,
+    rgba(28, 12, 16, 0.14) 58%,
+    transparent 100%
+  );
+  mix-blend-mode: soft-light;
+  transform-origin: 50% 0;
+  animation: curtain-draft-sway 7.8s ease-in-out infinite;
+}
+
+/* Slow independent wall shadow shift */
+.room-atmosphere__shifting-shadows {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 38% 64% at 64% 50%,
+    rgba(2, 4, 5, 0.38) 0%,
+    transparent 74%
+  );
+  opacity: 0.72;
+  transition: opacity 1.8s ease;
+  animation: bedroom-shadow-drift 16.3s ease-in-out infinite alternate;
+}
+
+.room-atmosphere--restored .room-atmosphere__shifting-shadows {
+  opacity: 0;
+}
+
+/* Chandelier, vanity candles & bedside sconce independent flicker */
+.room-atmosphere__candlelight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 24% 20% at 55% 14%,
+      rgba(246, 182, 88, 0.16) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle at 32% 52%,
+      rgba(242, 174, 84, 0.14) 0%,
+      transparent 22%
+    ),
+    radial-gradient(
+      circle at 68% 38%,
+      rgba(242, 174, 84, 0.14) 0%,
+      transparent 20%
+    );
+  animation: room-candle-flicker 3.9s ease-in-out infinite;
+}
+
+/* Warm amber wood reflections on foreground desk, bell & bedside nightstand */
+.room-atmosphere__furniture-glint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 22% 14% at 22% 79%,
+      rgba(232, 178, 96, 0.09) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 16% 18% at 88% 72%,
+      rgba(242, 176, 86, 0.08) 0%,
+      transparent 75%
+    );
+  mix-blend-mode: screen;
+  animation: furniture-reflection 6.3s ease-in-out infinite;
+}
+
+/* Bedside lamp irregular filament flicker */
+.room-atmosphere__lamp-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 96% 58%,
+      rgba(248, 190, 96, 0.22) 0%,
+      rgba(232, 152, 62, 0.08) 22%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 91% 16%,
+      rgba(246, 182, 92, 0.15) 0%,
+      transparent 24%
+    );
+  opacity: 1;
+  transition: opacity 0.65s ease;
+  animation: lamp-irregular-flicker 5.4s ease-in-out infinite;
+}
+
+.room-atmosphere--dimmed .room-atmosphere__lamp-glow {
+  opacity: 0.08;
+  animation: none;
+}
+
+/* Occasional subtle stronger dim-and-recovery pulse without harsh flashes */
+.room-atmosphere__surge-dip {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 4, 0.28);
+  opacity: 0;
+  animation: room-power-dip 23s ease-in-out 7s infinite;
+}
+
+.room-atmosphere__warmth {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 75% at 55% 45%,
+    rgba(246, 198, 122, 0.16) 0%,
+    rgba(218, 152, 74, 0.06) 55%,
+    transparent 88%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 2.2s ease;
+}
+
+.room-atmosphere--restored .room-atmosphere__warmth {
+  opacity: 1;
+}
+
+.room-atmosphere__dim-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 84% 80% at 32% 45%,
+    rgba(4, 10, 12, 0.18) 0%,
+    rgba(2, 5, 7, 0.44) 60%,
+    rgba(0, 0, 0, 0.58) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.room-atmosphere--dimmed .room-atmosphere__dim-veil {
+  opacity: 1;
+}
+
+/* Focused blackout spotlight around rotary telephone silhouette */
+.room-atmosphere__blackout-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 15% at 19.8% 70.2%,
+    rgba(246, 206, 128, 0.13) 0%,
+    rgba(10, 8, 7, 0.44) 48%,
+    rgba(0, 0, 0, 0.94) 100%
+  );
+  opacity: 0;
+  transition: opacity 1.1s ease-out;
+}
+
+.room-atmosphere--blackout .room-atmosphere__candlelight,
+.room-atmosphere--blackout .room-atmosphere__lamp-glow,
+.room-atmosphere--blackout .room-atmosphere__furniture-glint {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.room-atmosphere--blackout .room-atmosphere__blackout-spotlight {
+  opacity: 1;
+}
+
+.room-atmosphere__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 82% 76% at 50% 48%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(4, 10, 8, 0.34) 84%,
+    rgba(0, 0, 0, 0.66) 100%
+  );
+}
+
+.room-atmosphere__door-knock {
+  position: absolute;
+  left: 91.5%;
+  top: 44.5%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(234, 210, 164, 0.72);
+  border-radius: 50%;
+  animation: door-knock-ripple 1.2s ease-out forwards;
+}
+
+.room-atmosphere__dust {
+  position: absolute;
+  inset: 0;
+}
+
+.room-atmosphere__mote {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: room-dust-float linear infinite;
+}
+
+.room-atmosphere__mote--amber {
+  background: radial-gradient(
+    circle,
+    rgba(246, 214, 148, 0.72) 0%,
+    rgba(224, 168, 84, 0.2) 60%,
+    transparent 100%
+  );
+}
+
+.room-atmosphere__mote--moon {
+  background: radial-gradient(
+    circle,
+    rgba(218, 232, 244, 0.65) 0%,
+    rgba(172, 198, 220, 0.18) 60%,
+    transparent 100%
+  );
+}
+
+@keyframes bedroom-rain-fall {
+  from {
+    transform: translateY(-20px) rotate(9deg);
+  }
+  to {
+    transform: translateY(420px) rotate(9deg);
+  }
+}
+
+@keyframes droplets-shimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes moonlight-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes room-candle-flicker {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+  23% {
+    opacity: 0.98;
+  }
+  44% {
+    opacity: 0.74;
+  }
+  67% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes furniture-reflection {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  55% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes lamp-irregular-flicker {
+  0%,
+  100% {
+    filter: brightness(0.95);
+  }
+  31% {
+    filter: brightness(1.12);
+  }
+  49% {
+    filter: brightness(0.84);
+  }
+  63% {
+    filter: brightness(1.08);
+  }
+  78% {
+    filter: brightness(0.9);
+  }
+}
+
+@keyframes room-power-dip {
+  0%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+  86% {
+    opacity: 0.82;
+  }
+  91% {
+    opacity: 0.18;
+  }
+  95% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes curtain-draft-sway {
+  0%,
+  100% {
+    transform: skewX(0deg) translateX(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: skewX(1.8deg) translateX(4px);
+    opacity: 1;
+  }
+}
+
+@keyframes bedroom-shadow-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes door-knock-ripple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+
+@keyframes room-dust-float {
+  0% {
+    transform: translate3d(0, 8px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.48;
+  }
+  75% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 14px), -48px, 0);
+    opacity: 0;
+  }
+}
+
+.scene-bedroom--reduced .room-atmosphere__candlelight,
+.scene-bedroom--reduced .room-atmosphere__lamp-glow,
+.scene-bedroom--reduced .room-atmosphere__furniture-glint,
+.scene-bedroom--reduced .room-atmosphere__surge-dip,
+.scene-bedroom--reduced .room-atmosphere__curtains,
+.scene-bedroom--reduced .room-atmosphere__shifting-shadows,
+.scene-bedroom--reduced .room-atmosphere__moonlight {
+  animation: none;
+}
+
+.scene-bedroom--reduced .room-atmosphere__dust {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-atmosphere__candlelight,
+  .room-atmosphere__lamp-glow,
+  .room-atmosphere__furniture-glint,
+  .room-atmosphere__surge-dip,
+  .room-atmosphere__curtains,
+  .room-atmosphere__shifting-shadows,
+  .room-atmosphere__moonlight,
+  .room-atmosphere__rain-streak,
+  .room-atmosphere__droplets {
+    animation: none;
+  }
+
+  .room-atmosphere__dust {
+    display: none;
+  }
+}

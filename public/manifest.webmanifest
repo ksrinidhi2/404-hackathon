@@ -1,0 +1,10 @@
+{
+  "name": "Hotel 404 — The Last Check-In",
+  "short_name": "Hotel 404",
+  "description": "An interactive Victorian Gothic haunted hotel 404 experience.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#000000",
+  "theme_color": "#081812",
+  "icons": []
+}

@@ -1,0 +1,103 @@
+.dialogue-box {
+  position: relative;
+  width: min(440px, calc(100vw - 2rem));
+  padding: 1.85rem 2rem 1.65rem;
+  border: 1px solid rgba(201, 166, 107, 0.72);
+  border-radius: 4px;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(68, 12, 22, 0.94) 0%,
+    rgba(36, 7, 13, 0.96) 58%,
+    rgba(16, 5, 8, 0.97) 100%
+  );
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(201, 166, 107, 0.12),
+    inset 0 0 26px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.dialogue-box__inner-border {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(201, 166, 107, 0.34);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.dialogue-box__nameplate {
+  position: absolute;
+  top: -0.92rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 0.24rem 1.35rem;
+  border: 1px solid rgba(201, 166, 107, 0.78);
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    #2f0910 0%,
+    #190508 100%
+  );
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 2px rgba(201, 166, 107, 0.16);
+}
+
+.dialogue-box__nameplate-inner {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--color-gold-bright);
+  white-space: nowrap;
+}
+
+.dialogue-box__ornament {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-gold);
+  font-size: 0.62rem;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+}
+
+.dialogue-box__ornament--top {
+  top: 0.16rem;
+}
+
+.dialogue-box__ornament--bottom {
+  bottom: -0.34rem;
+}
+
+/* Subtle left-pointing Victorian speech tail toward the receptionist */
+.dialogue-box__pointer {
+  position: absolute;
+  left: -14px;
+  top: 42%;
+  width: 14px;
+  height: 16px;
+  pointer-events: none;
+  background: rgba(36, 7, 13, 0.96);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  border-left: 1px solid rgba(201, 166, 107, 0.72);
+  filter: drop-shadow(-2px 0 3px rgba(0, 0, 0, 0.7));
+}
+
+.dialogue-box__content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .dialogue-box {
+    width: min(440px, calc(100vw - 1.5rem));
+    padding: 1.55rem 1.35rem 1.35rem;
+  }
+
+  .dialogue-box__pointer {
+    display: none;
+  }
+}

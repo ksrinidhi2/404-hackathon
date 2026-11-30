@@ -1,0 +1,39 @@
+.antique-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  width: min(320px, 76vw);
+  margin: 0 auto;
+}
+
+.antique-divider__rule {
+  flex: 1;
+  height: 1px;
+  position: relative;
+}
+
+.antique-divider__rule--left {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(201, 166, 107, 0.35) 38%,
+    rgba(234, 210, 164, 0.85) 100%
+  );
+}
+
+.antique-divider__rule--right {
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    rgba(201, 166, 107, 0.35) 38%,
+    rgba(234, 210, 164, 0.85) 100%
+  );
+}
+
+.antique-divider__emblem {
+  width: 44px;
+  height: 18px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.85));
+}

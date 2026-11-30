@@ -1,0 +1,288 @@
+.guestbook-scene__photo {
+  object-position: 50% 52%;
+  filter: brightness(0.86) contrast(1.06);
+  animation: guestbook-photo-settle 1.2s ease-out forwards;
+}
+
+.guestbook-book {
+  display: grid;
+  grid-template-columns: 1fr 14px 1fr;
+  width: min(820px, 100%);
+  max-height: calc(100dvh - 10rem);
+  overflow-y: auto;
+  border: 2px solid #352315;
+  border-radius: 6px;
+  background: linear-gradient(
+    to right,
+    #cfc09d 0%,
+    #e5d5b3 10%,
+    #eadbc0 45%,
+    #bba680 50%,
+    #e5d5b3 55%,
+    #ebdcb9 90%,
+    #c7b793 100%
+  );
+  color: #241710;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.92),
+    0 0 42px rgba(242, 188, 106, 0.12),
+    inset 0 0 38px rgba(74, 48, 22, 0.34);
+  transform-origin: center;
+}
+
+.guestbook-book--flip-next {
+  animation: book-turn-next 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.guestbook-book--flip-prev {
+  animation: book-turn-prev 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.guestbook-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  padding: clamp(1.1rem, 2.4vw, 1.75rem) clamp(1rem, 2.3vw, 1.6rem);
+  text-align: left;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(92, 66, 40, 0.14) 28px
+  );
+}
+
+.guestbook-page__heading {
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(76, 49, 26, 0.36);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #55351e;
+}
+
+.guestbook-spine {
+  background: linear-gradient(
+    to right,
+    rgba(42, 24, 12, 0.54) 0%,
+    rgba(116, 82, 46, 0.25) 50%,
+    rgba(38, 22, 10, 0.62) 100%
+  );
+}
+
+.guestbook-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.guestbook-entry {
+  padding-bottom: 0.68rem;
+  border-bottom: 1px dashed rgba(82, 54, 28, 0.28);
+}
+
+.guestbook-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  color: #362213;
+}
+
+.guestbook-entry__quote {
+  margin: 0.35rem 0 0;
+  font-family: 'Brush Script MT', 'Segoe Script', var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.48;
+  color: #3a2314;
+}
+
+.guestbook-entry__quote--evelyn {
+  color: #2f1a10;
+}
+
+.guestbook-entry--urgent .guestbook-entry__quote {
+  color: #6b111d;
+  font-weight: 700;
+}
+
+.guestbook-entry--current {
+  border-bottom: none;
+  padding-bottom: 0.25rem;
+}
+
+.guestbook-ink-line {
+  margin: 0.18rem 0;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: #2c1b10;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition:
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+}
+
+.guestbook-ink-line--written {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.guestbook-entry__url {
+  margin-top: 0.22rem;
+  font-size: 0.8rem;
+  color: #4b311e;
+}
+
+.guestbook-entry__url code {
+  font-family: monospace;
+  font-size: 0.77rem;
+  padding: 0.08rem 0.28rem;
+  border-radius: 2px;
+  background: rgba(66, 40, 20, 0.1);
+}
+
+.guestbook-corner {
+  align-self: flex-end;
+  margin-top: 0.85rem;
+  border-color: rgba(74, 48, 22, 0.45);
+  background: rgba(68, 42, 18, 0.12);
+  color: #3f2614;
+  box-shadow: none;
+}
+
+.guestbook-corner--prev {
+  align-self: flex-start;
+}
+
+.guestbook-corner:hover,
+.guestbook-corner:focus-visible {
+  background: rgba(84, 52, 22, 0.24);
+  color: #221308;
+  border-color: rgba(74, 48, 22, 0.85);
+}
+
+.guestbook-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.guestbook-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: #462d1b;
+}
+
+.guestbook-form__input,
+.guestbook-form__textarea {
+  width: 100%;
+  padding: 0.4rem 0.52rem;
+  border: 1px solid rgba(82, 54, 28, 0.38);
+  border-radius: 2px;
+  background: rgba(255, 250, 236, 0.65);
+  color: #241710;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+}
+
+.guestbook-form__textarea {
+  resize: vertical;
+}
+
+.guestbook-sign-btn {
+  margin-top: 0.18rem;
+  padding: 0.54rem 1rem;
+  border: 1px solid #6b4c24;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #541421, #380b14);
+  color: var(--color-gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.guestbook-sign-btn:hover,
+.guestbook-sign-btn:focus-visible {
+  background: linear-gradient(to bottom, #6a1929, #470d18);
+  color: #fff3da;
+}
+
+.guestbook-signed-msg {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: #5b1822;
+}
+
+.guestbook-local-note {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.72rem;
+  color: rgba(62, 40, 20, 0.74);
+}
+
+@keyframes guestbook-photo-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes book-turn-next {
+  from {
+    opacity: 0.5;
+    transform: perspective(1200px) rotateY(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg);
+  }
+}
+
+@keyframes book-turn-prev {
+  from {
+    opacity: 0.5;
+    transform: perspective(1200px) rotateY(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .guestbook-book {
+    grid-template-columns: 1fr;
+  }
+
+  .guestbook-page {
+    min-height: auto;
+  }
+
+  .guestbook-spine {
+    height: 10px;
+    width: 100%;
+  }
+}

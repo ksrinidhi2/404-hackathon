@@ -1,0 +1,146 @@
+.candlelight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-atmosphere);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.candlelight-layer__glow {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.candlelight-layer--hall .candlelight-layer__glow--primary {
+  background: radial-gradient(
+    ellipse 38% 32% at 50% 22%,
+    rgba(242, 176, 82, 0.14) 0%,
+    rgba(220, 144, 58, 0.05) 45%,
+    transparent 75%
+  );
+  animation: candle-flicker-a 4.8s ease-in-out infinite;
+}
+
+.candlelight-layer--hall .candlelight-layer__glow--secondary {
+  background:
+    radial-gradient(
+      circle at 73% 52%,
+      rgba(240, 170, 78, 0.13) 0%,
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 12% 38%,
+      rgba(176, 206, 224, 0.08) 0%,
+      transparent 35%
+    );
+  animation: candle-flicker-b 6.2s ease-in-out infinite;
+}
+
+.candlelight-layer--closeup .candlelight-layer__glow--primary {
+  background: radial-gradient(
+    circle at 92% 62%,
+    rgba(242, 176, 82, 0.16) 0%,
+    transparent 34%
+  );
+  animation: candle-flicker-a 4.4s ease-in-out infinite;
+}
+
+.candlelight-layer--closeup .candlelight-layer__glow--secondary {
+  background:
+    radial-gradient(
+      circle at 31% 42%,
+      rgba(235, 165, 72, 0.09) 0%,
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 86% 42%,
+      rgba(235, 165, 72, 0.11) 0%,
+      transparent 22%
+    );
+  animation: candle-flicker-b 5.6s ease-in-out infinite;
+}
+
+.candlelight-layer--key .candlelight-layer__glow--primary {
+  background: radial-gradient(
+    circle at 92% 48%,
+    rgba(238, 170, 82, 0.13) 0%,
+    transparent 32%
+  );
+  animation: candle-flicker-a 5.1s ease-in-out infinite;
+}
+
+.candlelight-layer--key .candlelight-layer__glow--secondary {
+  background: radial-gradient(
+    ellipse 36% 42% at 22% 28%,
+    rgba(178, 208, 226, 0.08) 0%,
+    transparent 65%
+  );
+  animation: candle-flicker-b 7s ease-in-out infinite;
+}
+
+.candlelight-layer--door .candlelight-layer__glow--primary {
+  background:
+    radial-gradient(
+      circle at 23% 34%,
+      rgba(244, 178, 84, 0.16) 0%,
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 76% 34%,
+      rgba(244, 178, 84, 0.16) 0%,
+      transparent 24%
+    );
+  animation: candle-flicker-a 4.2s ease-in-out infinite;
+}
+
+.candlelight-layer--door .candlelight-layer__glow--secondary {
+  background: radial-gradient(
+    ellipse 34% 46% at 14% 42%,
+    rgba(176, 206, 224, 0.09) 0%,
+    transparent 68%
+  );
+  animation: candle-flicker-b 6.4s ease-in-out infinite;
+}
+
+@keyframes candle-flicker-a {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  25% {
+    opacity: 0.98;
+  }
+  42% {
+    opacity: 0.8;
+  }
+  68% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.76;
+  }
+}
+
+@keyframes candle-flicker-b {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  33% {
+    opacity: 0.68;
+  }
+  62% {
+    opacity: 0.96;
+  }
+  80% {
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candlelight-layer__glow {
+    animation: none !important;
+    opacity: 0.8;
+  }
+}

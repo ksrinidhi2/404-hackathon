@@ -1,0 +1,20 @@
+{
+  "name": "hotel-404-the-last-check-in",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hotel 404 — The Last Check-In: Interactive haunted Victorian Gothic 404 experience",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.2.0"
+  }
+}

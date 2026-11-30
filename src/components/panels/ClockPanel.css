@@ -1,0 +1,198 @@
+.clock-scene__photo {
+  object-position: 47.7% 35%;
+  transform-origin: 47.7% 35%;
+  transform: scale(2.8);
+  filter: brightness(0.72) contrast(1.08);
+  animation: clock-camera-push 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.clock-scene__stage {
+  gap: 0.75rem;
+}
+
+.clock-cabinet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.85rem 1.05rem 0.75rem;
+  border: 2px solid rgba(112, 76, 38, 0.85);
+  border-radius: 90px 90px 8px 8px;
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 17, 11, 0.94) 0%,
+    rgba(16, 10, 7, 0.96) 100%
+  );
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.95),
+    inset 0 0 24px rgba(0, 0, 0, 0.75);
+}
+
+.clock-face {
+  width: min(194px, 52vw);
+  height: min(194px, 52vw);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.85));
+}
+
+.clock-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clock-face--shudder {
+  animation: clock-shudder 0.14s ease-in-out infinite;
+}
+
+.clock-minute-struggle {
+  transform-origin: 100px 100px;
+  animation: clock-minute-strain 0.85s ease-in-out infinite;
+}
+
+.clock-pendulum-housing {
+  position: relative;
+  width: 82px;
+  height: 68px;
+  margin-top: 0.35rem;
+  border: 1px solid rgba(154, 116, 62, 0.45);
+  background: rgba(8, 5, 4, 0.9);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.clock-pendulum-swing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+}
+
+.clock-pendulum-housing--running .clock-pendulum-swing {
+  animation: clock-cabinet-pendulum 2s ease-in-out infinite;
+}
+
+.clock-pendulum-rod {
+  width: 2px;
+  height: 40px;
+  background: rgba(201, 166, 107, 0.65);
+}
+
+.clock-pendulum-bob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fadfa2, #8e6325);
+  box-shadow: 0 0 12px rgba(234, 198, 128, 0.4);
+}
+
+.clock-readout {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.34em;
+  color: var(--color-gold-bright);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98);
+}
+
+.clock-puzzle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.clock-choices {
+  display: flex;
+  gap: 1.15rem;
+  justify-content: center;
+}
+
+.clock-choice-btn {
+  min-width: 112px;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid rgba(201, 166, 107, 0.72);
+  border-radius: 3px;
+  background: rgba(44, 10, 17, 0.88);
+  color: var(--color-gold-bright);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.82);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.clock-choice-btn:hover,
+.clock-choice-btn:focus-visible {
+  border-color: var(--color-gold-bright);
+  background: rgba(74, 15, 26, 0.94);
+  box-shadow: 0 0 18px rgba(201, 166, 107, 0.38);
+  transform: translateY(-2px);
+}
+
+.clock-error-msg {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #f4b2aa;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
+}
+
+@keyframes clock-camera-push {
+  from {
+    transform: scale(2.2);
+  }
+  to {
+    transform: scale(2.8);
+  }
+}
+
+@keyframes clock-shudder {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-2px) rotate(-1.1deg);
+  }
+  75% {
+    transform: translateX(2px) rotate(1.1deg);
+  }
+}
+
+@keyframes clock-minute-strain {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(6.5deg);
+  }
+  65% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@keyframes clock-cabinet-pendulum {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock-scene__photo,
+  .clock-face--shudder,
+  .clock-minute-struggle,
+  .clock-pendulum-housing--running .clock-pendulum-swing {
+    animation: none;
+  }
+}

@@ -1,0 +1,74 @@
+.april-wall-overlay {
+  position: absolute;
+  left: 54.35%;
+  top: 29.7%;
+  width: 8.15%;
+  height: 15.6%;
+  z-index: 2;
+  padding: 5% 4% 4%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  border-radius: 1px;
+  background: linear-gradient(
+    165deg,
+    #4c4338 0%,
+    #3d352c 55%,
+    #2f2922 100%
+  );
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.55),
+    0 3px 10px rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(28, 22, 17, 0.8);
+  color: rgba(24, 18, 13, 0.88);
+  font-family: var(--font-display);
+  overflow: hidden;
+  transition: filter 0.65s ease;
+}
+
+.scene-bedroom--dimmed .april-wall-overlay {
+  filter: brightness(0.74);
+}
+
+.scene-bedroom--blackout .april-wall-overlay {
+  filter: brightness(0.14);
+}
+
+.april-wall-overlay__header {
+  text-align: center;
+  font-size: clamp(5px, 0.72vw, 10px);
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: rgba(22, 16, 12, 0.92);
+  border-bottom: 1px solid rgba(30, 22, 16, 0.45);
+  padding-bottom: 2%;
+}
+
+.april-wall-overlay__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  flex: 1;
+  align-items: center;
+  padding-top: 3%;
+}
+
+.april-wall-overlay__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(4px, 0.48vw, 7px);
+  line-height: 1;
+  color: rgba(20, 15, 11, 0.84);
+}
+
+.april-wall-overlay__cell--circled::after {
+  content: '';
+  position: absolute;
+  width: 145%;
+  height: 145%;
+  border-radius: 50%;
+  border: 1px solid rgba(112, 18, 28, 0.85);
+}

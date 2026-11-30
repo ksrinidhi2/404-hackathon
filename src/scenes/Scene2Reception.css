@@ -1,0 +1,616 @@
+.scene-reception {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-black);
+}
+
+.scene2-subscene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  animation: scene2-subscene-in 0.75s ease-out forwards;
+}
+
+.scene2-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene2-bg-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.scene2-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 76% 68% at 50% 48%,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(4, 10, 8, 0.56) 82%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+
+/* Crossfade veil between Scene 2A -> 2B -> 2C */
+.scene2-crossfade {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background-color: var(--color-black);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scene2-crossfade--active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* =========================================================
+   Scene 2A — Eyes Opening (Reception Hall)
+   ========================================================= */
+.scene2-hall__image {
+  object-position: 50% 44%;
+  filter: blur(8px) brightness(0.76);
+  transform: scale(1.06);
+  transition:
+    filter 2.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene2-hall--awake .scene2-hall__image {
+  filter: blur(0px) brightness(1);
+  transform: scale(1.02);
+  animation: scene2-subtle-zoom 24s ease-out 2.4s forwards;
+}
+
+.scene2-hall__prompt {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem 1.25rem clamp(2.2rem, 6.5vh, 4.25rem);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: scene2-reveal 1.4s ease-out 1.95s forwards;
+}
+
+.scene2-hall__awake-text {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  letter-spacing: 0.05em;
+  color: var(--color-ivory);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.96),
+    0 0 22px rgba(201, 166, 107, 0.22);
+}
+
+.scene2-hall__rule {
+  display: block;
+  width: min(260px, 68vw);
+  height: 1px;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(201, 166, 107, 0.8) 50%,
+    transparent 100%
+  );
+}
+
+.scene2-approach-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(10, 8, 8, 0.58) 0%,
+    rgba(10, 8, 8, 0) 75%
+  );
+  color: var(--color-ivory);
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  transition:
+    color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.35s ease;
+}
+
+.scene2-approach-btn__chevrons {
+  width: 26px;
+  height: 22px;
+  color: var(--color-gold);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9));
+  animation: chevron-float 2.4s ease-in-out infinite;
+  transition: color 0.3s ease, filter 0.35s ease;
+}
+
+.scene2-approach-btn__chevrons svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scene2-approach-btn:hover:not(:disabled),
+.scene2-approach-btn:focus-visible:not(:disabled) {
+  color: var(--color-gold-bright);
+  transform: translateY(-2px);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.96),
+    0 0 18px rgba(234, 210, 164, 0.42);
+}
+
+.scene2-approach-btn:hover:not(:disabled) .scene2-approach-btn__chevrons,
+.scene2-approach-btn:focus-visible:not(:disabled)
+  .scene2-approach-btn__chevrons {
+  color: var(--color-gold-bright);
+  filter: drop-shadow(0 0 10px rgba(234, 210, 164, 0.68));
+}
+
+.scene2-approach-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+/* =========================================================
+   Scene 2B & 2C Shared Right-Side Panel Stage
+   ========================================================= */
+.scene2-panel-stage {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: clamp(4.5rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 4.75rem)
+    clamp(2rem, 5vh, 3.5rem);
+}
+
+/* Scene 2B — Receptionist Dialogue */
+.scene2-dialogue__camera {
+  transform: translate3d(
+    calc(var(--rec-x, 0) * -6px),
+    calc(var(--rec-y, 0) * -4px),
+    0
+  ) scale(1.02);
+  transition: transform 0.25s ease-out;
+}
+
+.scene2-dialogue__breathe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 42% 65%;
+  animation: receptionist-breathe 5.8s ease-in-out infinite;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene2-dialogue--step-1 .scene2-dialogue__breathe,
+.scene2-dialogue--step-3 .scene2-dialogue__breathe {
+  transform: rotate(-0.45deg) scale(1.015);
+}
+
+.scene2-dialogue__image {
+  object-position: 42% 28%;
+  animation: scene2-subtle-zoom 28s ease-out forwards;
+}
+
+.scene2-dialogue__eyelid-shadow {
+  position: absolute;
+  left: 38.5%;
+  top: 25.5%;
+  width: 8%;
+  height: 3.2%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(10, 6, 6, 0.65) 0%,
+    transparent 82%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  animation: receptionist-blink 7.2s ease-in-out 1.8s infinite;
+}
+
+.scene2-dialogue__face-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 36% at 44% 34%,
+    rgba(242, 178, 92, 0.14) 0%,
+    rgba(176, 206, 224, 0.04) 55%,
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+  animation: receptionist-light-shift 9.5s ease-in-out infinite;
+}
+
+.scene2-dialogue__box {
+  margin-top: 6vh;
+  animation: scene2-reveal 0.8s ease-out 0.2s both;
+}
+
+.scene2-dialogue__text {
+  margin: 0;
+  min-height: 3.4em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.04rem, 1.65vw, 1.22rem);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--color-ivory);
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.scene2-dialogue__cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background-color: var(--color-gold-bright);
+  animation: cursor-blink 0.8s steps(1) infinite;
+}
+
+.scene2-dialogue__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.1rem;
+}
+
+.scene2-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.95rem;
+  border: 1px solid rgba(201, 166, 107, 0.45);
+  border-radius: 3px;
+  background: rgba(16, 5, 8, 0.72);
+  color: var(--color-gold-bright);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.scene2-next-btn__arrows {
+  color: var(--color-gold);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.scene2-next-btn:hover:not(:disabled),
+.scene2-next-btn:focus-visible:not(:disabled) {
+  border-color: var(--color-gold-bright);
+  color: #fff3d9;
+  box-shadow: 0 0 14px rgba(201, 166, 107, 0.32);
+  transform: translateX(2px);
+}
+
+.scene2-next-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Dual YES / YES Choice */
+.scene2-choices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.15rem;
+  animation: scene2-reveal 0.55s ease-out forwards;
+}
+
+.scene2-choices__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.scene2-choice-btn {
+  position: relative;
+  min-width: 118px;
+  padding: 0.68rem 1.6rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 3px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    var(--color-burgundy-rich) 0%,
+    var(--color-burgundy) 58%,
+    var(--color-burgundy-dark) 100%
+  );
+  color: var(--color-gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 2px rgba(201, 166, 107, 0.22);
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.35s ease,
+    color 0.28s ease;
+}
+
+.scene2-choice-btn:hover:not(:disabled),
+.scene2-choice-btn:focus-visible:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--color-gold-bright);
+  color: #fff2d6;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.82),
+    0 0 18px rgba(201, 166, 107, 0.36),
+    inset 0 0 0 2px rgba(234, 210, 164, 0.42);
+}
+
+.scene2-choices__whisper {
+  margin: 1rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--color-gold);
+  text-align: center;
+  opacity: 0;
+  animation: scene2-reveal 1.4s ease-out 0.65s forwards;
+}
+
+/* =========================================================
+   Scene 2C — Accept the Key
+   ========================================================= */
+.scene2-key__image {
+  object-position: 42% 50%;
+  animation: scene2-subtle-zoom 26s ease-out forwards;
+}
+
+.scene2-key__box {
+  margin-top: 18vh;
+  animation: scene2-reveal 0.85s ease-out 0.2s both;
+}
+
+.scene2-key__prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  text-align: center;
+}
+
+.scene2-key__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  letter-spacing: 0.06em;
+  color: var(--color-ivory);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.scene2-key__accept-btn {
+  min-width: 196px;
+  padding: 0.78rem 2.2rem;
+}
+
+.scene2-key__accepted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.5rem;
+  text-align: center;
+}
+
+.scene2-key__stay-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: 0.06em;
+  color: var(--color-gold-bright);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.96),
+    0 0 20px rgba(201, 166, 107, 0.3);
+  animation: scene2-reveal 1s ease-out forwards;
+}
+
+/* =========================================================
+   Keyframes & Responsive Breakpoints
+   ========================================================= */
+@keyframes scene2-subscene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scene2-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scene2-subtle-zoom {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes chevron-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .scene2-panel-stage {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 4.5rem 1rem clamp(1.5rem, 5vh, 2.75rem);
+  }
+
+  .scene2-dialogue__image {
+    object-position: 38% 22%;
+  }
+
+  .scene2-key__image {
+    object-position: 44% 38%;
+  }
+
+  .scene2-dialogue__box,
+  .scene2-key__box {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .scene2-choices__buttons {
+    gap: 0.85rem;
+  }
+
+  .scene2-choice-btn {
+    min-width: 102px;
+    padding: 0.62rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene2-subscene,
+  .scene2-dialogue__box,
+  .scene2-key__box,
+  .scene2-choices,
+  .scene2-choices__whisper,
+  .scene2-key__stay-text {
+    animation: scene2-fade-only 0.35s ease-out forwards !important;
+    transform: none !important;
+  }
+
+  .scene2-hall__prompt {
+    animation: scene2-fade-only 0.4s ease-out 0.3s forwards;
+    transform: none;
+  }
+
+  .scene2-hall__image,
+  .scene2-hall--awake .scene2-hall__image,
+  .scene2-dialogue__image,
+  .scene2-key__image {
+    filter: none;
+    transform: scale(1);
+    animation: none;
+    transition: none;
+  }
+
+  .scene2-approach-btn__chevrons {
+    animation: none;
+  }
+
+  .scene2-crossfade {
+    transition-duration: 0.18s;
+  }
+}
+
+@keyframes scene2-fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes receptionist-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.006);
+  }
+}
+
+@keyframes receptionist-blink {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+  95% {
+    opacity: 0.72;
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes receptionist-light-shift {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(-1%);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(1.5%);
+  }
+}

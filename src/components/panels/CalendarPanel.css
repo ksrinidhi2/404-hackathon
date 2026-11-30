@@ -1,0 +1,137 @@
+.calendar-scene__photo {
+  object-position: 58.3% 37.5%;
+  transform-origin: 58.3% 37.5%;
+  transform: scale(3.05);
+  filter: brightness(0.75) contrast(1.06);
+  animation: calendar-camera-push 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.april-parchment {
+  position: relative;
+  width: min(370px, 90vw);
+  padding: 1.55rem 1.35rem 1.3rem;
+  border: 1px solid #967746;
+  border-radius: 3px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #e5d6b4 0%,
+    #cbb589 72%,
+    #b2996a 100%
+  );
+  color: #241710;
+  box-shadow:
+    0 28px 66px rgba(0, 0, 0, 0.92),
+    inset 0 0 26px rgba(62, 42, 18, 0.32);
+  transform-origin: 50% 6%;
+  animation: parchment-breeze 4.8s ease-in-out infinite;
+}
+
+.april-parchment:hover {
+  transform: rotate(-0.6deg) scale(1.01);
+}
+
+.april-parchment__pin {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6b274, #4c3318);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.april-parchment__month {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #2c1a10;
+  padding-bottom: 0.52rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(58, 37, 20, 0.45);
+  text-align: center;
+}
+
+.april-parchment__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5a3c24;
+  text-align: center;
+}
+
+.april-parchment__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.32rem;
+  text-align: center;
+}
+
+.april-parchment__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 33px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: #2f1d12;
+}
+
+.april-parchment__cell--circled {
+  position: relative;
+  font-weight: 700;
+  color: #6b111c;
+}
+
+.april-parchment__cell--circled::after {
+  content: '';
+  position: absolute;
+  inset: 1px 6px;
+  border: 2.2px solid rgba(116, 18, 28, 0.85);
+  border-radius: 52% 46% 54% 48%;
+  transform: rotate(-8deg);
+}
+
+.april-parchment__note {
+  margin: 1rem 0 0;
+  padding-top: 0.68rem;
+  border-top: 1px dashed rgba(62, 40, 22, 0.36);
+  font-family: 'Brush Script MT', 'Segoe Script', var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #54141d;
+  text-align: center;
+}
+
+@keyframes calendar-camera-push {
+  from {
+    transform: scale(2.4);
+  }
+  to {
+    transform: scale(3.05);
+  }
+}
+
+@keyframes parchment-breeze {
+  0%,
+  100% {
+    transform: rotate(-0.3deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-scene__photo,
+  .april-parchment {
+    animation: none;
+  }
+}

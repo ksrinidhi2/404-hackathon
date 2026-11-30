@@ -1,0 +1,317 @@
+.door-cinematic {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background-color: #050606;
+  opacity: 0;
+  animation: door-cinematic-enter 0.85s ease-out forwards;
+}
+
+.door-cinematic__camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 48% 50%;
+  transform: scale(1);
+  transition: transform 4.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.door-cinematic--open .door-cinematic__camera {
+  transform: scale(1.055);
+}
+
+.door-cinematic--entering-light .door-cinematic__camera {
+  transform-origin: 46% 52%;
+  transform: scale(1.48);
+  transition: transform 2.35s cubic-bezier(0.32, 0, 0.24, 1);
+}
+
+.door-cinematic__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 50%;
+  user-select: none;
+}
+
+.door-cinematic__img--closed {
+  opacity: 1;
+}
+
+.door-cinematic__img--open {
+  opacity: 0;
+  transition: opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-cinematic--open .door-cinematic__img--open {
+  opacity: 1;
+}
+
+/* Subtle atmospheric volumetric shafts & warm light bloom pouring from doorway */
+.door-cinematic__volumetric {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 34% 62% at 46% 48%,
+      rgba(255, 244, 210, 0.34) 0%,
+      rgba(236, 198, 130, 0.14) 48%,
+      transparent 78%
+    ),
+    conic-gradient(
+      from 168deg at 45% 42%,
+      transparent 0deg,
+      rgba(255, 236, 188, 0.1) 14deg,
+      transparent 28deg,
+      rgba(255, 224, 166, 0.08) 42deg,
+      transparent 56deg
+    );
+  transition: opacity 1.8s ease-out 0.2s;
+  animation: door-volumetric-breathe 6.5s ease-in-out infinite;
+}
+
+.door-cinematic--open .door-cinematic__volumetric {
+  opacity: 1;
+}
+
+.door-cinematic__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2s ease 0.45s;
+}
+
+.door-cinematic--open .door-cinematic__dust {
+  opacity: 1;
+}
+
+.door-cinematic__mote {
+  position: absolute;
+  left: var(--mote-x);
+  top: var(--mote-y);
+  width: var(--mote-size);
+  height: var(--mote-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 247, 224, 0.92) 0%,
+    rgba(235, 200, 132, 0.38) 60%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(255, 234, 180, 0.55);
+  opacity: 0;
+  animation: door-mote-drift var(--mote-duration) ease-in-out var(--mote-delay)
+    infinite;
+}
+
+.door-cinematic__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 74% at 48% 48%,
+      transparent 44%,
+      rgba(4, 6, 6, 0.52) 82%,
+      rgba(2, 3, 3, 0.88) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(3, 4, 4, 0.88) 0%,
+      rgba(3, 4, 4, 0.42) 24%,
+      transparent 46%
+    );
+}
+
+.door-cinematic__overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(1rem, 2.4vh, 1.55rem);
+  padding: 2rem clamp(1.25rem, 4vw, 3rem) clamp(2rem, 6vh, 3.6rem);
+  text-align: center;
+}
+
+.door-cinematic__narrative {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: min(640px, 92vw);
+  transition: opacity 0.65s ease;
+}
+
+.door-cinematic__narrative--hidden {
+  opacity: 0;
+}
+
+.door-cinematic__line {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1.15s ease,
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-cinematic__line--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.door-cinematic__line--primary {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.5vw, 1.72rem);
+  letter-spacing: 0.05em;
+  color: var(--color-ivory);
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.96),
+    0 0 28px rgba(0, 0, 0, 0.9);
+}
+
+.door-cinematic__line--question {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.02rem, 2vw, 1.38rem);
+  letter-spacing: 0.04em;
+  color: var(--color-gold-bright);
+  text-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.98),
+    0 0 22px rgba(201, 166, 107, 0.25);
+}
+
+.door-cinematic__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-cinematic__actions--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.door-ending__btn {
+  min-width: 186px;
+  padding: 0.85rem 1.85rem;
+}
+
+.door-ending__stay-btn {
+  min-width: 214px;
+  padding: 0.86rem 1.55rem;
+  border: 1px solid rgba(201, 166, 107, 0.56);
+  border-radius: 3px;
+  background: rgba(8, 10, 9, 0.72);
+  backdrop-filter: blur(4px);
+  color: var(--color-gold-bright);
+  font-family: var(--font-serif);
+  font-size: clamp(0.76rem, 1.2vw, 0.86rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.72),
+    inset 0 0 14px rgba(201, 166, 107, 0.08);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.door-ending__stay-btn:hover,
+.door-ending__stay-btn:focus-visible {
+  border-color: var(--color-gold-bright);
+  background: rgba(34, 12, 17, 0.86);
+  color: #fff5df;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.84),
+    0 0 18px rgba(201, 166, 107, 0.28);
+  transform: translateY(-1px);
+}
+
+@keyframes door-cinematic-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes door-volumetric-breathe {
+  0%,
+  100% {
+    filter: brightness(0.95);
+  }
+  50% {
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes door-mote-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.8);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12px, -36px, 0) scale(1.15);
+  }
+}
+
+@media (max-width: 540px) {
+  .door-cinematic__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .door-ending__btn,
+  .door-ending__stay-btn {
+    width: min(260px, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-cinematic,
+  .door-cinematic__camera,
+  .door-cinematic__img--open,
+  .door-cinematic__volumetric,
+  .door-cinematic__mote,
+  .door-cinematic__line,
+  .door-cinematic__actions {
+    animation: none !important;
+    transition-duration: 0.35s !important;
+  }
+
+  .door-cinematic {
+    opacity: 1;
+  }
+}
